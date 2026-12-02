@@ -1,3 +1,10 @@
+### 3.0.11-beta <small>- released 02.12.2026</small>
+
+`fixed:`{: .label-fixed }
+
+- The sky shows in Blender 5.3.
+
+
 ### 3.0.10-beta <small>- released 11.11.2026</small>
 
 `new:`{: .label-new }
