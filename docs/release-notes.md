@@ -4,25 +4,27 @@
 <iframe src="https://www.youtube-nocookie.com/embed/QpUN7Xx8w7g" title="Physical Atmosphere² 4.0.0-beta" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0;" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe>
 </div>
 
-**The biggest update of Physical Atmosphere² so far.** We rebuilt it around one idea: a sky that looks real, is easy to direct, and stays out of your way.
+**The biggest update to Physical Atmosphere² so far.** We love getting lost in the physics of how light travels through an atmosphere, but we don't think you should have to do the same just to make a beautiful sky. This update is largely about bringing these two worlds together – making the atmosphere more physically accurate, while making it considerably easier and more enjoyable to work with.
 
 ![City lights below clouds at night](img/release-notes/4.0.0-beta-artists.webp)
 
-**Made for artists.** Together with working artists, we rebuilt the panel from the ground up. The new Artistic layout speaks your language: colors, intensities, sizes and positions. No physics degree required. When you want real numbers for a real atmosphere, the Scientific layout is one click away. Both drive the same sky.
+**Made for artists.** One of the things we wanted to rethink was how artists interact with a physically based atmosphere. Together with other artists, we rebuilt the interface from the ground up. The new Artistic layout lets you think in terms of colors, intensities, sizes and positions rather than physical coefficients. For those of you who enjoy digging into the physics as much as we do, the Scientific layout is just one click away. The nice thing is that both layouts drive the exact same atmosphere.
 
 ![High clouds after sunset](img/release-notes/4.0.0-beta-clouds.webp)
 
-**Clouds you can direct.** Three sliders for each layer: how much, what kind, how varied. Go from fair-weather cumulus to a full overcast, or from thin cirrus to a milky veil. A new shading model gives the clouds depth and their real brightness. And when a slider is not enough, the Cloud Editor lets you shape each cloud type yourself.
+**A whole new approach to clouds.** Clouds have been a particularly big part of this update. We wanted to make something that is easy to art-direct without losing the complexity and variety of real clouds. Each cloud layer can now be controlled with just three sliders – how much, what kind and how varied. We also developed a new cloud shading model that better captures how light travels through clouds, giving them a much more natural sense of depth and brightness. And for those who like to get their hands dirty, there is now a dedicated Cloud Editor where you can build and shape your own cloud types.
 
 ![An aurora above a layer of clouds](img/release-notes/4.0.0-beta-speed.webp)
 
-**Rebuilt for speed.** We rewrote the core of the renderer. Shorter waits, a smoother viewport, less graphics memory. The goal is an add-on that feels invisible while you work.
+**Making things faster.** A considerable amount of work went into things you won't necessarily see. We rewrote the core of the renderer to make it faster, more responsive and less demanding on graphics memory. Ideally, you shouldn't have to think about the add-on much at all while working on your scene.
 
 ![An aurora at the edge of the planet](img/release-notes/4.0.0-beta-features.webp)
 
-**And something shiny.** Auroras that light the clouds and the ground below them. City lights that break up into streets and single lamps. Your own planet from your own maps. A full world that you can scale down to fit your scene.
+**And a few things we simply thought would be cool.** Auroras that illuminate the clouds and the ground beneath them. City lights that resolve into individual streets and lamps as you get closer. The ability to build your own planet using your own maps, or scale an entire world down to fit inside your scene.
 
 ![City lights as single lamps below clouds at night](img/release-notes/4.0.0-beta-city-lights.webp)
+
+There is something particularly satisfying about building a tool that lets you play with nature at this scale. We hope you have as much fun exploring it as we had making it.
 
 `new:`{: .label-new }
 
