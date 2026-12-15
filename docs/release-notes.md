@@ -6,11 +6,19 @@
 <iframe src="https://www.youtube-nocookie.com/embed/QpUN7Xx8w7g" title="Physical Atmosphere² 4.0.0-beta" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0;" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe>
 </div>
 
+![City lights below clouds at night](img/release-notes/4.0.0-beta-artists.webp)
+
 **Made for artists.** Together with working artists, we rebuilt the panel from the ground up. The new Artistic layout speaks your language: colors, intensities, sizes and positions. No physics degree required. When you want real numbers for a real atmosphere, the Scientific layout is one click away. Both drive the same sky.
+
+![High clouds after sunset](img/release-notes/4.0.0-beta-clouds.webp)
 
 **Clouds you can direct.** Three sliders for each layer: how much, what kind, how varied. Go from fair-weather cumulus to a full overcast, or from thin cirrus to a milky veil. A new shading model gives the clouds depth and their real brightness. And when a slider is not enough, the Cloud Editor lets you shape each cloud type yourself.
 
+![An aurora above a layer of clouds](img/release-notes/4.0.0-beta-speed.webp)
+
 **Rebuilt for speed.** We rewrote the core of the renderer. Shorter waits, a smoother viewport, less graphics memory. The goal is an add-on that feels invisible while you work.
+
+![An aurora at the edge of the planet](img/release-notes/4.0.0-beta-features.webp)
 
 **And something shiny.** Auroras that light the clouds and the ground below them. City lights that break up into streets and single lamps. Your own planet from your own maps. A full world that you can scale down to fit your scene.
 
