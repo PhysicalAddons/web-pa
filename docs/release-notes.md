@@ -26,6 +26,22 @@
 
 There is something particularly satisfying about building a tool that lets you play with nature at this scale. We hope you have as much fun exploring it as we had making it.
 
+#### 4.0.1-beta <small>- released 15.12.2026</small>
+
+A small update to 4.0.0-beta. Its main point: the add-on leaves the exposure of your scene alone.
+
+`new:`{: .label-new }
+
+- **Keep Scene Exposure.** A new switch in Exposure & Color of the Scientific layout. With the switch on, the add-on does not change the exposure of the Color Management of Blender, and it does not change your lamps. The **Exposure** and the **Day / Night Contrast** change the brightness of the sky only, as the Strength of an HDRI does. The sky looks the same as before. The switch is on in a new scene. A scene that you made before keeps the switch off, thus its picture does not change.
+- **Icons for the compact tabs of the sidebar.** The main tab shows the mark PA², and the Cloud Editor tab shows a cloud.
+
+`fixed:`{: .label-fixed }
+
+- A changed setting shows in the viewport immediately. Before, the Ground switch, the Milky Way, the planets, the color of the Night Lights and the Flow Speed of the clouds showed only after a camera move.
+- A Cycles render with a panoramic camera has no dark lines on its edges.
+
+#### 4.0.0-beta
+
 `new:`{: .label-new }
 
 - **Artistic and Scientific layouts.** Artistic is the default. It shows colors, intensities, sizes and positions, with names that agree with the Sky Texture of Blender. Scientific shows all controls and the physical models. The two layouts change the same scene, and the picture stays the same when you change the layout.
