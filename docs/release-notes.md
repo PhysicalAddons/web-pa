@@ -6,7 +6,7 @@ Together with working artists, we rebuilt the user interface from the ground up.
 
 Under the hood, we rewrote the core of the renderer for speed and stability. The goal is an add-on that feels invisible: it stays out of your way and does not bog down your work.
 
-And because no update is complete without something shiny: say hello to the aurora, and to city lights that break up into streets and single lamps.
+And because no update is complete without something shiny: we now have auroras and city lights that break up into streets and single lamps.
 
 A scene from 3.0 opens in this version, but its clouds look different (see the note). Requires **Blender 5.2 or newer** and the **Vulkan** backend on Windows and Linux.
 
