@@ -92,7 +92,9 @@ The last rows of the panel show the status of the add-on and its version. `Remov
 
 This section sets the direction, the light and the size of the sun. The switch at the top of the section shows or hides the sun.
 
-![The Sun section](img/documentation/sun.png){ width="300" loading=lazy }
+![The Sun section in the Artistic layout](img/documentation/sun.png){ width="300" style="vertical-align: top;" loading=lazy } ![The Sun section in the Scientific layout](img/documentation/sun-scientific.png){ width="300" style="vertical-align: top;" loading=lazy }
+
+*Left: the Artistic layout. Right: the Scientific layout.*
 
 - `Light` selects the light of the sun. `Realistic` is the real sun. `Artistic` adds `Sun Color` and `Sun Intensity`.
 - `Sun Intensity` scales all that the sun lights. The value 1 is the real sun.
@@ -120,7 +122,9 @@ This section sets the direction, the light and the size of the sun. The switch a
 
 This section sets the air of the planet. The switch at the top of the section sets the air, the aerosols and the ozone on or off together. The clouds, the airglow, the aurora and the ground stay.
 
-![The Atmosphere section](img/documentation/atmosphere.png){ width="300" loading=lazy }
+![The Atmosphere section in the Artistic layout](img/documentation/atmosphere.png){ width="300" style="vertical-align: top;" loading=lazy } ![The Atmosphere section in the Scientific layout](img/documentation/atmosphere-scientific.png){ width="300" style="vertical-align: top;" loading=lazy }
+
+*Left: the Artistic layout. Right: the Scientific layout.*
 
 ### Air
 
@@ -263,7 +267,9 @@ You can show one cloud type alone across the full sky. While this view is on, th
 
 This section shows the planets from Mercury to Neptune. `Off | Simple | Advanced` at the top of the section sets the planets on or off.
 
-![The Planets section with Advanced](img/documentation/planets.png){ width="300" loading=lazy }
+![The Planets section in the Artistic layout](img/documentation/planets.png){ width="300" style="vertical-align: top;" loading=lazy } ![The Planets section in the Scientific layout](img/documentation/planets-scientific.png){ width="300" style="vertical-align: top;" loading=lazy }
+
+*Left: the Artistic layout. Right: the Scientific layout.*
 
 - `Planets Size` shows the planets larger or smaller than their true size. Their positions do not change.
 - `Planets Intensity` scales the light of a planet that is too small to show a disc.
@@ -289,7 +295,9 @@ When the Observer is set to `Earth`, the planets are at their real positions for
 
 The moon shows its correct phase and its real face. `Off | Simple | Advanced` at the top of the section sets the moon on or off.
 
-![The Moon section with Advanced](img/documentation/moon.png){ width="300" loading=lazy }
+![The Moon section in the Artistic layout](img/documentation/moon.png){ width="300" style="vertical-align: top;" loading=lazy } ![The Moon section in the Scientific layout](img/documentation/moon-scientific.png){ width="300" style="vertical-align: top;" loading=lazy }
+
+*Left: the Artistic layout. Right: the Scientific layout.*
 
 - `Moon Elevation` and `Moon Rotation` place the moon when the [Observer](#observer) is set to `Manual`. You can also drag the handle of the moon in the viewport.
 - `Moon Size` shows the moon larger or smaller than its true size. The light of the moon does not change.
@@ -311,7 +319,9 @@ The Scientific layout shows the same controls in the groups `Direction`, `Light`
 
 The stars are at their real positions. `Off | Simple | Advanced` at the top of the section sets the stars on or off.
 
-![The Stars section with Advanced](img/documentation/stars.png){ width="300" loading=lazy }
+![The Stars section in the Artistic layout](img/documentation/stars.png){ width="300" style="vertical-align: top;" loading=lazy } ![The Stars section in the Scientific layout](img/documentation/stars-scientific.png){ width="300" style="vertical-align: top;" loading=lazy }
+
+*Left: the Artistic layout. Right: the Scientific layout.*
 
 - `Stars Intensity` scales the brightness of the stars. The value 1 is the real brightness. Increase it when the stars are too faint at your exposure.
 - `Sky Orientation` tips the stars and the Milky Way. `Sky Spin` turns them around the pole of the sky.
@@ -429,7 +439,9 @@ This section sets where you are and how the sun, the moon and the planets get th
 
 In `Manual` you place the sun, the moon and the planets yourself. Use this mode when the picture is more important than the calendar.
 
-![The Observer section with Manual](img/documentation/observer-manual.png){ width="300" loading=lazy }
+![The Observer section in the Artistic layout](img/documentation/observer-manual.png){ width="300" style="vertical-align: top;" loading=lazy } ![The Observer section in the Scientific layout](img/documentation/observer-scientific.png){ width="300" style="vertical-align: top;" loading=lazy }
+
+*Left: the Artistic layout. Right: the Scientific layout.*
 
 - `Altitude` is the height of the observer above the sea. The `m` field and the `km` field are the same value. From a high altitude you see the sky become dark and the horizon become a curve.
 - `World Scale` sets the size of the world in the scene. At `1:1,000` one Blender unit is one kilometre of the real world. Your own objects and lights do not change.
@@ -462,7 +474,9 @@ The Scientific layout shows `Latitude`, `Longitude` and the coordinates field in
 
 The ground is the surface of the planet. The add-on renders it. `Off | Simple | Advanced` at the top of the section sets the ground on or off. With the ground off, the world has no bottom.
 
-![The Ground section with Advanced](img/documentation/ground.png){ width="300" loading=lazy }
+![The Ground section in the Artistic layout](img/documentation/ground.png){ width="300" style="vertical-align: top;" loading=lazy } ![The Ground section in the Scientific layout](img/documentation/ground-scientific.png){ width="300" style="vertical-align: top;" loading=lazy }
+
+*Left: the Artistic layout. Right: the Scientific layout.*
 
 !!! note "Physical brightness"
     The brightness of the ground is physical. Thus the ground is darker than a plain texture. To make it brighter, increase the exposure or the `Strength` of the image.
@@ -587,7 +601,9 @@ The Scientific layout shows these switches as checkboxes. `Sky labels` is the na
 
 This section sets how bright the picture is and how the add-on develops it.
 
-![The Exposure & Color section](img/documentation/exposure.png){ width="300" loading=lazy }
+![The Exposure & Color section in the Artistic layout](img/documentation/exposure.png){ width="300" style="vertical-align: top;" loading=lazy } ![The Exposure & Color section in the Scientific layout](img/documentation/exposure-scientific.png){ width="300" style="vertical-align: top;" loading=lazy }
+
+*Left: the Artistic layout. Right: the Scientific layout.*
 
 ### Exposure
 
