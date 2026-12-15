@@ -1,6 +1,14 @@
 ### 4.0.0-beta <small>- released 15.12.2026</small>
 
-This is a large update. Its focus is performance, ease of use and clouds. We also added some eye candy: auroras, and city lights that show as single points of light. A scene from 3.0 opens in this version, but its clouds look different (see the note). Requires **Blender 5.2 or newer** and the **Vulkan** backend on Windows and Linux.
+This is a big one. The focus this time: performance, ease of use and clouds.
+
+Together with working artists, we rebuilt the user interface from the ground up. It now comes in two layouts: **Artistic** and **Scientific**. Both drive the same sky. Artistic is for art directors who think in colors and moods. Scientific is for when you want to simulate a real atmosphere with real numbers.
+
+Under the hood, we rewrote the core of the renderer for speed and stability. The goal is an add-on that feels invisible: it stays out of your way and does not bog down your work.
+
+And because no update is complete without something shiny: say hello to the aurora, and to city lights that break up into streets and single lamps.
+
+A scene from 3.0 opens in this version, but its clouds look different (see the note). Requires **Blender 5.2 or newer** and the **Vulkan** backend on Windows and Linux.
 
 !!! note "Your clouds will look different"
     The clouds are a new system with two layers and eight cloud types. A scene that you made with 3.0 opens with the new clouds, and you must set them again. The download of live weather, the fog and the rain are not in this version.
