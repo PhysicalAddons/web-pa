@@ -38,7 +38,7 @@ This is a large update. Its focus is performance, ease of use and clouds. We als
 - **Less graphics memory.** With Clouds off, a 4K viewport uses approximately 500 MB less.
 - **New tooltips.** Each tooltip is short and says what the control does.
 - **One layout for Exposure & Color.** In the Artistic layout, the section shows all its controls. The `Simple | Advanced` switch of the section is removed.
-- **Rectangle Renderer.** In the Scientific layout, this switch of the Quality section is on by default. With the switch off, the sky is one panorama texture. The panorama shows the air and the clouds only.
+- **A switch for the full-resolution sky.** The add-on draws the sky that the camera sees at the full resolution of the screen. **Rectangle Renderer** in the Quality section of the Scientific layout sets this on or off. It is on by default, as before. With the switch off, the sky is a panorama image of a lower resolution. The panorama shows the air and the clouds, but not the sun disc, the moon, the stars, the planets and the ground.
 - **The sample counter shows Sample.** The counter at the top left of the viewport shows `Sample 64/64`, as Cycles does.
 - **Atmosphere at Off removes only the air.** The clouds, the airglow, the aurora and the ground stay.
 - **The sun of a new atmosphere is 20 degrees above the horizon.** Before, it was 5 degrees.
