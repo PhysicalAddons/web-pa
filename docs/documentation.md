@@ -106,15 +106,18 @@ This section sets the direction, the light and the size of the sun. The switch a
 
 ### Sun in the Scientific layout
 
+The Scientific layout has the groups `Direction`, `Light`, `Disc`, `Scene Lamp` and `Readout`.
+
 - `Direction` has `Vertical` and `Horizontal`. They are the same values as `Sun Elevation` and `Sun Rotation`.
 - `Light` is a list of four sources. `Realistic` is the measured spectrum of the real sun. `Blackbody` is a glowing body with a `Temperature (K)`. `Blender Sun` is the sun of the Sky Texture of Blender. `Artistic Sun` has a `Color` and a `Brightness`.
 - `Spectral Samples` is the number of wavelengths that the add-on uses for the sunlight.
-- `Size` is the same value as `Sun Size`.
+- `Size` in the `Disc` group is the same value as `Sun Size`.
 - `Energy Conservation` keeps the light of the sun the same when the disc becomes larger. The larger disc is then less bright.
 - `Distance (km)` and `Radius (km)` set the distance and the radius of the sun when the Observer is set to `Manual`.
 - `Scene Lamp` holds a Sun light of your scene. The add-on keeps the direction and the angular size of this light the same as the sun.
-- `Create Synced Sun Lamp` makes such a light. When the slot is empty, Blender uses the sun of the world.
-- `Readout` shows the radiance, the luminance and the illuminance of the sun.
+- `Create Synced Sun Lamp` *(empty slot)* makes such a light. When the slot is empty, Blender uses the sun of the world.
+- `Physical Energy` *(with a light in the slot)* sets the strength and the color of the light from the atmosphere. Thus the light becomes weak and red when the sun is low.
+- `Readout` shows the radiance, the luminance and the illuminance of the sun, and the solar constant.
 
 
 
@@ -282,11 +285,14 @@ When the Observer is set to `Earth`, the planets are at their real positions for
 
 ### Planets in the Scientific layout
 
-- `Brightness` is the same value as `Planets Intensity`. `Size` is the same value as `Planets Size`.
+In the Scientific layout the section has an `On | Off` switch, and all its controls show. The groups are `Appearance`, `Gas Giant Haze`, `Saturn`, `Saturn's Rings` and `Distance & Size`.
+
+- `Brightness` in the `Appearance` group is the same value as `Planets Intensity`. `Size` is the same value as `Planets Size`.
 - `Disc Brightness` scales the sunlight on a planet that shows a disc.
 - `Gas Giant Haze` has `Scattering` and `Scale Height`. They set the blue rim of the gas giants.
-- `Textured Disc` shows Saturn with its bands.
-- `Position` selects the source of the position of Saturn. `Accurate (Cassini era)` agrees with the Cassini flight paths.
+- `Textured Disc` in the `Saturn` group shows Saturn with its bands.
+- `Position` *(Observer `Earth`)* selects the source of the position of Saturn. `Accurate (Cassini era)` agrees with the Cassini flight paths.
+- `Distance & Size` has a list of the planets. `Distance (km)`, `Radius (km)` and `Own Orientation` below the list are for the planet that you select.
 - `Saturn's Rings` has `Brightness`, `Unlit Side`, `Light from Saturn`, `Saturn Light Alignment` and `Ring Light on Saturn`. The value 1 is the real value for each.
 
 
@@ -311,7 +317,11 @@ The moon shows its correct phase and its real face. `Off | Simple | Advanced` at
 
 When the Observer is set to `Earth`, the moon is at its real position.
 
-The Scientific layout shows the same controls in the groups `Direction`, `Light` and `Disc`, with shorter names. `Light on Planet` is the same value as `Moonlight on Scene`.
+In the Scientific layout the section has an `On | Off` switch, and all its controls show. The controls have shorter names and are in three groups:
+
+- `Direction` has `Vertical`, `Horizontal` and `Own Orientation`. `Vertical` and `Horizontal` are the same values as `Moon Elevation` and `Moon Rotation`.
+- `Light` has `Sunlight`, `Earthshine`, `Color`, `Light on Planet` and `Cloud Shadows`. `Light on Planet` is the same value as `Moonlight on Scene`.
+- `Disc` has `Size`, `Distance (km)` and `Radius (km)`.
 
 
 
@@ -336,17 +346,28 @@ The stars are at their real positions. `Off | Simple | Advanced` at the top of t
 
 ### Stars in the Scientific layout
 
+In the Scientific layout the section has an `On | Off` switch, and all its controls show.
+
 - `Stars Type` has the choices `Points` and `PSF`. `PSF` is the same as `Glow`.
 - `Quality` *(`PSF`)* goes from `Draft` to `Precise`. A higher quality draws more of the halo and costs more.
 - `Star Image (arcmin)` is the same value as `Star Size (arcmin)`.
 - `Brightness` is the same value as `Stars Intensity`. `Starlight MS` is the same value as `Starlight in Air`.
-- `Coordinates` tells the add-on how your Milky Way image is laid out. `Galactic` is the usual Milky Way panorama. `Celestial (equatorial)` agrees with star maps.
+- `Spin` below `Sky Orientation` is the same value as `Sky Spin`.
+- `Coordinates` *(`Milky Way` on)* tells the add-on how your Milky Way image is laid out. `Galactic` is the usual Milky Way panorama. `Celestial (equatorial)` agrees with star maps.
 
 
 
 ## Airglow
 
 Airglow is the faint light of the night sky itself. You can see it on a clear night with no moon. The switch at the top of the section sets the airglow on or off.
+
+The air high above the ground makes this light. By day, the sunlight gives energy to the atoms of the upper air. At night, the atoms release this energy as light. Each type of atom glows in its own color and at its own height:
+
+- Oxygen gives a green layer at approximately 95 km.
+- Sodium gives a yellow layer at approximately 92 km.
+- Oxygen gives a red layer at approximately 250 km.
+
+From the ground, airglow is a weak glow that is brightest near the horizon. From orbit, it is a thin colored band above the edge of the planet. Airglow is not the aurora: it is there each night, at all places on the planet.
 
 ![The Airglow section](img/documentation/airglow.png){ width="300" loading=lazy }
 
@@ -466,7 +487,7 @@ In `Earth` you give a real place, a date and a time. The add-on then calculates 
 
 In the Artistic layout, `Simple | Advanced` below `Manual | Earth` shows or hides the *(Advanced)* controls.
 
-The Scientific layout shows `Latitude`, `Longitude` and the coordinates field in the two modes. In `Earth` it also shows the date, the local time, the UTC time, and the times of sunrise and sunset.
+The Scientific layout has a `Position` group. The group shows `Latitude`, `Longitude` and the coordinates field in the two modes. `Altitude (km)` and `Altitude (m)` are two rows there. In `Earth` it also shows the date, the local time, the UTC time, and the times of sunrise and sunset.
 
 
 
@@ -509,13 +530,19 @@ An image slot works as the image slots of Blender do. The download button next t
 
 ### Ground in the Scientific layout
 
-The Scientific layout has all controls above. `Height` is the name of `Displacement`, and `Brightness` is the name of `Strength`. The `Ground` group and the `Water` group each have an `On | Off` switch. With `Ground` off and `Water` on, the planet is an ocean with no bottom.
+In the Scientific layout the section has an `On | Off` switch, and all controls above show. The groups are `Planet`, `Ground`, `Emission`, `Night Lights`, `Height`, `Surface`, `Surface Grid`, `Water` and `Reflections`.
+
+- `Ground`, `Emission`, `Night Lights`, `Surface Grid` and `Water` each have an `On | Off` switch. With `Ground` off and `Water` on, the planet is an ocean with no bottom.
+- `Rotation` in the `Ground` group is the same value as `Ground Rotation`.
+- `Base Color` is a list with the choices `Color`, `Image` and `Tiles`. `Brightness` is the name of `Strength`.
+- `Height` is the name of `Displacement`. Its choices are `Flat`, `Image` and `Tiles`. `Flat` is the same as `None`: a smooth planet with the ground at 0 m.
+- `Roughness` and the `Roughness Map` slot are in the `Surface` group.
 
 The Scientific layout adds these controls:
 
 - `Size` in the `Planet` group scales the Earth itself when the Observer is set to `Manual`. The value 1 is the real Earth.
 - `Bounce Tint` *(with an image)* is the color of the light that the ground sends back into the sky and onto the clouds.
-- `Specular` adds the shine of wet ground, ice or salt.
+- `Specular` in the `Surface` group adds the shine of wet ground, ice or salt.
 - `Terrain Range (m)` is the height of the terrain at the brightest value of the height map.
 - `Zero Level (m)` is where sea level is in the height map. The NASA and NOAA maps fill in these two values.
 - `Height Normals` makes the terrain show in the light. `Bicubic Sampling` makes a coarse map smooth.
@@ -536,7 +563,7 @@ The surface grid is a reference grid on the ground. It shows scale and position.
 
 - `Level (m)` is where the water stands. With a height map, the sea is where the land is below this level. Increase the level to flood the coasts.
 - `Base Color` is the color of deep water.
-- `Roughness` is the roughness of the water surface. It spreads or tightens the reflection of the sun. A slot holds a roughness map.
+- `Roughness` is the roughness of the water surface. It spreads or tightens the reflection of the sun. The `Roughness Map` slot below it holds a roughness map.
 - `Extinction (1/m)` sets how fast the light fades with depth, for red, green and blue. The default values are real. Increase all three for dirty water.
 - `Shore Softness` is the width of the coast in pixels. The value 1 gives a sharp coast. A higher value gives a softer coast.
 
@@ -629,6 +656,7 @@ The `Physical Camera` mode is in the Scientific layout. When a scene uses it, th
 ### Exposure & Color in the Scientific layout
 
 - `Mode` has the choices `Exposure`, `Physical Camera` and `Auto`. `Exposure` is the `Manual` mode of the Artistic layout.
+- `Exposure (EV)` is the same value as `Exposure`.
 - `Physical Camera` sets the exposure as a real camera does, with `Aperture`, `Shutter (s)`, `ISO` and `Bias (EV)`.
 - `Meter` *(`Auto`)* selects what the add-on measures. `Sky` measures the atmosphere that the camera sees. `Viewport` measures what the Rendered viewport shows, with your objects and lights. `Incident` measures the light that falls on the scene.
 - `Adaptation` *(`Auto`)* sets how much of a dark scene `Auto` makes brighter. With the value 1, midnight renders as bright as noon.
@@ -636,7 +664,8 @@ The `Physical Camera` mode is in the Scientific layout. When a scene uses it, th
 - `Range` places the brightness range that the add-on stores. It does not change how bright the picture is.
 - `Auto` next to `Range` places the range from the brightest object in the render. Keep it on. With the range at the day end, a night sky is too faint to store.
 - `Sun-Safe Placement` keeps room for the reflections of the sun on your objects while the sun is up.
-- The readout shows the exposure as an `EV100` value with a short description.
+- The readout shows the exposure as an `EV100` value with a short description. It also shows the offset of the brightness range in stops.
+- `White Balance` is one list. It has `Auto` and the color temperatures.
 
 
 
