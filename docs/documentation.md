@@ -30,7 +30,7 @@ This page follows the panel from the top to the bottom. It describes version **4
 
 The panel is in the sidebar of the 3D Viewport, on the `Atmosphere²` tab. The same panel is in `Properties > World`.
 
-![The panel in the Artistic layout, with all sections closed](img/documentation/panel.png){ loading=lazy }
+![The panel in the Artistic layout, with all sections closed](img/documentation/panel.png){ width="300" loading=lazy }
 
 ### Layouts
 
@@ -92,7 +92,7 @@ The last rows of the panel show the status of the add-on and its version. `Remov
 
 This section sets the direction, the light and the size of the sun. The switch at the top of the section shows or hides the sun.
 
-![The Sun section](img/documentation/sun.png){ loading=lazy }
+![The Sun section](img/documentation/sun.png){ width="300" loading=lazy }
 
 - `Light` selects the light of the sun. `Realistic` is the real sun. `Artistic` adds `Sun Color` and `Sun Intensity`.
 - `Sun Intensity` scales all that the sun lights. The value 1 is the real sun.
@@ -120,7 +120,7 @@ This section sets the direction, the light and the size of the sun. The switch a
 
 This section sets the air of the planet. The switch at the top of the section sets the air, the aerosols and the ozone on or off together. The clouds, the airglow, the aurora and the ground stay.
 
-![The Atmosphere section](img/documentation/atmosphere.png){ loading=lazy }
+![The Atmosphere section](img/documentation/atmosphere.png){ width="300" loading=lazy }
 
 ### Air
 
@@ -186,7 +186,7 @@ The `Advanced` controls of `Refraction` are these:
 
 This section sets the volumetric clouds. The clouds are in two layers. The switch at the top of the section sets the clouds on or off.
 
-![The Clouds section](img/documentation/clouds.png){ loading=lazy }
+![The Clouds section](img/documentation/clouds.png){ width="300" loading=lazy }
 
 - `Preset` is a menu of cloud presets. `Default` is the preset that comes with the add-on.
 - `Cloud Editor` shows or hides the [Cloud Editor](#cloud-editor) tab of the sidebar.
@@ -223,7 +223,7 @@ A new atmosphere has a `Type` of 0 and a `Variation` of 0. Thus the low layer sh
 
 The `Cloud Editor` button shows a second tab in the sidebar. On that tab you change the cloud types of each layer.
 
-![The Cloud Editor tab](img/documentation/cloud-editor.png){ loading=lazy }
+![The Cloud Editor tab](img/documentation/cloud-editor.png){ width="300" loading=lazy }
 
 - `Preset` is the same menu as in the Clouds section. You can save the cloud types of the scene as a preset, and you can load a preset file.
 - The layer list selects the layer to change.
@@ -263,7 +263,7 @@ You can show one cloud type alone across the full sky. While this view is on, th
 
 This section shows the planets from Mercury to Neptune. `Off | Simple | Advanced` at the top of the section sets the planets on or off.
 
-![The Planets section with Advanced](img/documentation/planets.png){ loading=lazy }
+![The Planets section with Advanced](img/documentation/planets.png){ width="300" loading=lazy }
 
 - `Planets Size` shows the planets larger or smaller than their true size. Their positions do not change.
 - `Planets Intensity` scales the light of a planet that is too small to show a disc.
@@ -289,7 +289,7 @@ When the Observer is set to `Earth`, the planets are at their real positions for
 
 The moon shows its correct phase and its real face. `Off | Simple | Advanced` at the top of the section sets the moon on or off.
 
-![The Moon section with Advanced](img/documentation/moon.png){ loading=lazy }
+![The Moon section with Advanced](img/documentation/moon.png){ width="300" loading=lazy }
 
 - `Moon Elevation` and `Moon Rotation` place the moon when the [Observer](#observer) is set to `Manual`. You can also drag the handle of the moon in the viewport.
 - `Moon Size` shows the moon larger or smaller than its true size. The light of the moon does not change.
@@ -311,7 +311,7 @@ The Scientific layout shows the same controls in the groups `Direction`, `Light`
 
 The stars are at their real positions. `Off | Simple | Advanced` at the top of the section sets the stars on or off.
 
-![The Stars section with Advanced](img/documentation/stars.png){ loading=lazy }
+![The Stars section with Advanced](img/documentation/stars.png){ width="300" loading=lazy }
 
 - `Stars Intensity` scales the brightness of the stars. The value 1 is the real brightness. Increase it when the stars are too faint at your exposure.
 - `Sky Orientation` tips the stars and the Milky Way. `Sky Spin` turns them around the pole of the sky.
@@ -338,7 +338,7 @@ The stars are at their real positions. `Off | Simple | Advanced` at the top of t
 
 Airglow is the faint light of the night sky itself. You can see it on a clear night with no moon. The switch at the top of the section sets the airglow on or off.
 
-![The Airglow section](img/documentation/airglow.png){ loading=lazy }
+![The Airglow section](img/documentation/airglow.png){ width="300" loading=lazy }
 
 - `Airglow Intensity` scales the light of all layers. The value 1 is the real brightness.
 - `Colors` selects the source of the colors. `Realistic` gives each layer the color of its wavelength. `Artistic` shows a `Color` for each layer.
@@ -355,7 +355,7 @@ The Scientific layout shows the three layers as a list. It adds `Emission (VER)`
 
 The aurora is a ring of curtains of light around each magnetic pole. Look for it at night from a high latitude, or from orbit. The aurora also lights the ground, the clouds and the air below it. The switch at the top of the section sets the aurora on or off.
 
-![The Aurora section](img/documentation/aurora.png){ loading=lazy }
+![The Aurora section](img/documentation/aurora.png){ width="300" loading=lazy }
 
 ### Light and Motion
 
@@ -408,7 +408,7 @@ The Scientific layout shows the layers as a list and removes the word "Aurora" f
 
 Light pollution is the glow of cities in the night air. It lights the sky and the bottom of the clouds.
 
-![The Light Pollution section with Constant](img/documentation/light-pollution.png){ loading=lazy }
+![The Light Pollution section with Constant](img/documentation/light-pollution.png){ width="300" loading=lazy }
 
 - `Off` gives no light pollution.
 - `Constant` gives the same glow at all places.
@@ -429,7 +429,7 @@ This section sets where you are and how the sun, the moon and the planets get th
 
 In `Manual` you place the sun, the moon and the planets yourself. Use this mode when the picture is more important than the calendar.
 
-![The Observer section with Manual](img/documentation/observer-manual.png){ loading=lazy }
+![The Observer section with Manual](img/documentation/observer-manual.png){ width="300" loading=lazy }
 
 - `Altitude` is the height of the observer above the sea. The `m` field and the `km` field are the same value. From a high altitude you see the sky become dark and the horizon become a curve.
 - `World Scale` sets the size of the world in the scene. At `1:1,000` one Blender unit is one kilometre of the real world. Your own objects and lights do not change.
@@ -440,7 +440,7 @@ In `Manual` you place the sun, the moon and the planets yourself. Use this mode 
 
 In `Earth` you give a real place, a date and a time. The add-on then calculates where the sun, the moon, the planets and the stars are.
 
-![The Observer section with Earth and Advanced](img/documentation/observer-earth.png){ loading=lazy }
+![The Observer section with Earth and Advanced](img/documentation/observer-earth.png){ width="300" loading=lazy }
 
 - The city button shows the name of the place. Click it to search the list of cities.
 - The button next to it finds your location from your internet address. This needs an internet connection.
@@ -462,7 +462,7 @@ The Scientific layout shows `Latitude`, `Longitude` and the coordinates field in
 
 The ground is the surface of the planet. The add-on renders it. `Off | Simple | Advanced` at the top of the section sets the ground on or off. With the ground off, the world has no bottom.
 
-![The Ground section with Advanced](img/documentation/ground.png){ loading=lazy }
+![The Ground section with Advanced](img/documentation/ground.png){ width="300" loading=lazy }
 
 !!! note "Physical brightness"
     The brightness of the ground is physical. Thus the ground is darker than a plain texture. To make it brighter, increase the exposure or the `Strength` of the image.
@@ -540,7 +540,7 @@ Without a height map, a `Level (m)` above the ground covers the full planet with
 
 `Blend into Atmosphere` blends your 3D objects into the air. Objects that are far away get the same haze and light as the sky around them. This mode is experimental.
 
-![The Objects section](img/documentation/objects.png){ loading=lazy }
+![The Objects section](img/documentation/objects.png){ width="300" loading=lazy }
 
 - `Which Objects` selects the objects. `All` blends all objects. `Selected` blends only the objects that you add.
 - `Add Selected` and `Remove Selected` *(`Selected`)* add the selected objects to the blend or remove them from it.
@@ -555,7 +555,7 @@ In the Scientific layout the switch is the `Blend Objects into Atmosphere` check
 
 This section draws the path of a spacecraft in the scene. An empty moves along the path. The date and the time of the add-on set its position. The switch at the top of the section sets the flight path on or off.
 
-![The Flight Path section](img/documentation/flight-path.png){ loading=lazy }
+![The Flight Path section](img/documentation/flight-path.png){ width="300" loading=lazy }
 
 - The first list loads a path that comes with the add-on. The paths are Artemis II, Cassini, the Earth flyby of Cassini, the ISS and Apollo 17.
 - The file field holds your own path. The add-on reads CCSDS OEM files and files of two-line element sets (`.tle`).
@@ -569,7 +569,7 @@ In the Scientific layout the controls are `Enable Flight Path`, `Bundled`, `OEM 
 
 The overlay shows helpers on top of the 3D Viewport. A render does not show them.
 
-![The Overlay section](img/documentation/overlay.png){ loading=lazy }
+![The Overlay section](img/documentation/overlay.png){ width="300" loading=lazy }
 
 - `Compass` shows north, east, south and west on the horizon.
 - `Labels` shows the names of the sky objects.
@@ -587,7 +587,7 @@ The Scientific layout shows these switches as checkboxes. `Sky labels` is the na
 
 This section sets how bright the picture is and how the add-on develops it.
 
-![The Exposure & Color section](img/documentation/exposure.png){ loading=lazy }
+![The Exposure & Color section](img/documentation/exposure.png){ width="300" loading=lazy }
 
 ### Exposure
 
@@ -628,7 +628,7 @@ The `Physical Camera` mode is in the Scientific layout. When a scene uses it, th
 
 *(Scientific.)* This section sets the balance between quality and speed. The settings are in groups.
 
-![The Quality section of the Scientific layout](img/documentation/quality.png){ loading=lazy }
+![The Quality section of the Scientific layout](img/documentation/quality.png){ width="300" loading=lazy }
 
 The add-on renders the sky that the camera sees at the size that it has on the screen. A lighter version of the full sky lights your objects and shows in their reflections. This page calls it the lighting sky.
 
