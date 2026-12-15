@@ -119,6 +119,8 @@ The Scientific layout has the groups `Direction`, `Light`, `Disc`, `Scene Lamp` 
 - `Physical Energy` *(with a light in the slot)* sets the strength and the color of the light from the atmosphere. Thus the light becomes weak and red when the sun is low.
 - `Readout` shows the radiance, the luminance and the illuminance of the sun, and the solar constant.
 
+Read more on Wikipedia: [black-body radiation](https://en.wikipedia.org/wiki/Black-body_radiation), [solar constant](https://en.wikipedia.org/wiki/Solar_constant), [luminance](https://en.wikipedia.org/wiki/Luminance), [illuminance](https://en.wikipedia.org/wiki/Illuminance).
+
 
 
 ## Atmosphere
@@ -186,6 +188,8 @@ The `Advanced` controls of `Refraction` are these:
 - `Shimmer` has `Cn² (×1e-14)` for its strength, `Wind (m/s)`, `Wind From (°)`, `Updraft (m/s)` and `Heat Blur`.
 - `Dispersion (Green Flash)` is the same switch as `Green Flash`.
 - `Sub-Frame Dither` makes the bands smooth where a mirage folds the sun.
+
+Read more on Wikipedia: [Rayleigh scattering](https://en.wikipedia.org/wiki/Rayleigh_scattering), [aerosol](https://en.wikipedia.org/wiki/Aerosol), [ozone layer](https://en.wikipedia.org/wiki/Ozone_layer), [scale height](https://en.wikipedia.org/wiki/Scale_height), [atmospheric refraction](https://en.wikipedia.org/wiki/Atmospheric_refraction), [mirage](https://en.wikipedia.org/wiki/Mirage), [green flash](https://en.wikipedia.org/wiki/Green_flash), [astronomical seeing](https://en.wikipedia.org/wiki/Astronomical_seeing).
 
 
 
@@ -264,6 +268,8 @@ The `Global Settings` of the Cloud Editor apply to all cloud layers:
 
 You can show one cloud type alone across the full sky. While this view is on, the Clouds section shows a warning with an `Off` button.
 
+Read more on Wikipedia: [cumulus](https://en.wikipedia.org/wiki/Cumulus_cloud), [stratus](https://en.wikipedia.org/wiki/Stratus_cloud), [altostratus](https://en.wikipedia.org/wiki/Altostratus_cloud), [cirrus](https://en.wikipedia.org/wiki/Cirrus_cloud), [cirrostratus](https://en.wikipedia.org/wiki/Cirrostratus_cloud), [fog bow](https://en.wikipedia.org/wiki/Fog_bow), [glory](https://en.wikipedia.org/wiki/Glory_(optical_phenomenon)).
+
 
 
 ## Planets
@@ -323,6 +329,8 @@ In the Scientific layout the section has an `On | Off` switch, and all its contr
 - `Light` has `Sunlight`, `Earthshine`, `Color`, `Light on Planet` and `Cloud Shadows`. `Light on Planet` is the same value as `Moonlight on Scene`.
 - `Disc` has `Size`, `Distance (km)` and `Radius (km)`.
 
+Read more on Wikipedia: [lunar phase](https://en.wikipedia.org/wiki/Lunar_phase), [earthshine](https://en.wikipedia.org/wiki/Earthlight_(astronomy)).
+
 
 
 ## Stars
@@ -355,6 +363,8 @@ In the Scientific layout the section has an `On | Off` switch, and all its contr
 - `Spin` below `Sky Orientation` is the same value as `Sky Spin`.
 - `Coordinates` *(`Milky Way` on)* tells the add-on how your Milky Way image is laid out. `Galactic` is the usual Milky Way panorama. `Celestial (equatorial)` agrees with star maps.
 
+Read more on Wikipedia: [Milky Way](https://en.wikipedia.org/wiki/Milky_Way), [point spread function](https://en.wikipedia.org/wiki/Point_spread_function), [galactic coordinates](https://en.wikipedia.org/wiki/Galactic_coordinate_system), [equatorial coordinates](https://en.wikipedia.org/wiki/Equatorial_coordinate_system).
+
 
 
 ## Airglow
@@ -379,6 +389,8 @@ From the ground, airglow is a weak glow that is brightest near the horizon. From
 - `Width (m)` is the thickness of the layer. A thin layer shows as a sharp arc at the edge of the planet.
 
 The Scientific layout shows the three layers as a list. It adds `Emission (VER)`, the brightness of one layer.
+
+Read more on Wikipedia: [airglow](https://en.wikipedia.org/wiki/Airglow).
 
 
 
@@ -433,6 +445,8 @@ Change the color, the position or the switch of a layer to make an aurora of you
 
 The Scientific layout shows the layers as a list and removes the word "Aurora" from the names of the controls. It adds `Base Altitude (km)` and `Scale Height (km)`, which set one layer in kilometres.
 
+Read more on Wikipedia: [aurora](https://en.wikipedia.org/wiki/Aurora), [Kp index](https://en.wikipedia.org/wiki/K-index).
+
 
 
 ## Light Pollution
@@ -449,6 +463,8 @@ Light pollution is the glow of cities in the night air. It lights the sky and th
 `City Map` needs the `Night Lights` of the Ground. When they are off, the section shows the `Turn On Ground Emission` button.
 
 In the Scientific layout the choices are a list. `Night Lights Map` and `Night Map (Hemisphere)` are two versions of `City Map`. `Night Map (Hemisphere)` gives the sharpest glow from the ground. `Gain` is the same value as `Intensity`.
+
+Read more on Wikipedia: [light pollution](https://en.wikipedia.org/wiki/Light_pollution), [skyglow](https://en.wikipedia.org/wiki/Skyglow).
 
 
 
@@ -573,6 +589,8 @@ Without a height map, a `Level (m)` above the ground covers the full planet with
 
 - `Atmosphere Reflection` gives more accurate reflections of the sky on water and on shiny ground. It costs one more render step.
 
+Read more on Wikipedia: [albedo](https://en.wikipedia.org/wiki/Albedo), [heightmap](https://en.wikipedia.org/wiki/Heightmap).
+
 
 
 ## Objects
@@ -604,6 +622,8 @@ This section draws the path of a spacecraft in the scene. An empty moves along t
 
 In the Scientific layout the controls are `Enable Flight Path`, `Bundled`, `OEM File` and `Along path`.
 
+Read more on Wikipedia: [two-line element set](https://en.wikipedia.org/wiki/Two-line_element_set).
+
 
 
 ## Overlay
@@ -621,6 +641,8 @@ The overlay shows helpers on top of the 3D Viewport. A render does not show them
 - `Handle Size (px)` is the size of the handles of the sun and the moon.
 
 The Scientific layout shows these switches as checkboxes. `Sky labels` is the name of `Labels`, and `Sun analemma` is the name of `Analemma`.
+
+Read more on Wikipedia: [analemma](https://en.wikipedia.org/wiki/Analemma), [constellation](https://en.wikipedia.org/wiki/Constellation).
 
 
 
@@ -666,6 +688,8 @@ The `Physical Camera` mode is in the Scientific layout. When a scene uses it, th
 - `Sun-Safe Placement` keeps room for the reflections of the sun on your objects while the sun is up.
 - The readout shows the exposure as an `EV100` value with a short description. It also shows the offset of the brightness range in stops.
 - `White Balance` is one list. It has `Auto` and the color temperatures.
+
+Read more on Wikipedia: [exposure value](https://en.wikipedia.org/wiki/Exposure_value), [color temperature](https://en.wikipedia.org/wiki/Color_temperature), [f-number](https://en.wikipedia.org/wiki/F-number), [shutter speed](https://en.wikipedia.org/wiki/Shutter_speed), [film speed (ISO)](https://en.wikipedia.org/wiki/Film_speed).
 
 
 
