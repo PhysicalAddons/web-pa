@@ -3,19 +3,39 @@ title: Known Issues
 ---
 
 
-**3D Object Shadows are unavailable on macOS (Metal)**
+**OpenGL is not supported**
 
-Blender's Metal backend currently has broken support for a GPU feature the object-shadow pass needs (uint image atomics). The add-on detects this and quietly keeps `3D Object Shadows` off on Metal. Everything else works. Once Blender fixes it, the feature enables itself again, no add-on update needed.
-
-
-**OpenGL backend shows a warning**
-
-The add-on is developed and tested against the **Vulkan** backend. On OpenGL you may hit issues we don't see on Vulkan. Switch in `Preferences > System > Display Graphics > Backend` and restart Blender.
+The add-on needs the **Vulkan** backend on Windows and Linux. On OpenGL the panel shows a warning. Go to `Preferences > System > Display Graphics > Backend`, select Vulkan and start Blender again. On macOS the add-on uses Metal.
 
 
-**Cloud map generation fails without internet**
+**Blender stops for approximately 40 seconds the first time that you set Clouds on**
 
-Generating cloud maps downloads live GFS weather data. If the newest forecast cycle isn't published yet, the add-on automatically falls back to an older one. With no connection at all, generation can't run. Previously generated maps keep working offline.
+Blender and the graphics driver build the shader programs of the clouds at that time. This occurs one time after you install or update the add-on, or after you update the graphics driver. Subsequent switches take approximately 2 seconds.
+
+
+**Clouds are slow in the viewport**
+
+Volumetric clouds are the heaviest part of the add-on. While you move the camera, the clouds are soft. The picture becomes sharp when the camera stops. For the settings that make the clouds faster, see [Quality](documentation.md#quality).
+
+
+**The clouds of a scene from 3.0 look different**
+
+Version 4.0 has a new cloud system. A scene that you made with 3.0 opens with the new clouds, and you must set them again. The download of live weather, the fog and the rain are not in this version.
+
+
+**Object Shadows show nothing until you select a collection**
+
+In the Scientific layout, `Objects` in the `Object Shadows` group of [Quality](documentation.md#quality) starts at `Collection`. With no collection selected, your objects cast no shadows on the ground, the sun shafts and the clouds. Select a collection, or select `All Objects`.
+
+
+**Object Shadows are not available on macOS (Metal)**
+
+The Metal backend of Blender does not fully support a GPU function that the object shadows need. The add-on finds this and keeps the object shadows off on Metal. All other functions work. When Blender corrects this, the object shadows come back without an update of the add-on.
+
+
+**Blend into Atmosphere is experimental**
+
+`Blend into Atmosphere` in the Objects section can give incorrect results in some scenes.
 
 
 --------------------------
