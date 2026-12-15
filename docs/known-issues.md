@@ -3,19 +3,24 @@ title: Known Issues
 ---
 
 
-**3D Object Shadows are unavailable on macOS (Metal)**
+**OpenGL is not supported**
 
-Blender's Metal backend currently has broken support for a GPU feature the object-shadow pass needs (uint image atomics). The add-on detects this and quietly keeps `3D Object Shadows` off on Metal. Everything else works. Once Blender fixes it, the feature enables itself again, no add-on update needed.
-
-
-**OpenGL backend shows a warning**
-
-The add-on is developed and tested against the **Vulkan** backend. On OpenGL you may hit issues we don't see on Vulkan. Switch in `Preferences > System > Display Graphics > Backend` and restart Blender.
+The add-on needs the **Vulkan** backend on Windows and Linux. On OpenGL the panel shows a warning. Go to `Preferences > System > Display Graphics > Backend`, select Vulkan and start Blender again. On macOS the add-on uses Metal.
 
 
-**Cloud map generation fails without internet**
+**Clouds are the heaviest part of the add-on**
 
-Generating cloud maps downloads live GFS weather data. If the newest forecast cycle isn't published yet, the add-on automatically falls back to an older one. With no connection at all, generation can't run. Previously generated maps keep working offline.
+Volumetric clouds continue to be the heaviest part of the add-on, also for a fast GPU. We continue to make them faster.
+
+
+**Object Shadows show nothing until you select a collection**
+
+In the Scientific layout, `Objects` in the `Object Shadows` group of [Quality](documentation.md#quality) starts at `Collection`. With no collection selected, your objects cast no shadows on the ground, the sun shafts and the clouds. Select a collection, or select `All Objects`.
+
+
+**Blend into Atmosphere is experimental**
+
+`Blend into Atmosphere` in the Objects section can give incorrect results in some scenes.
 
 
 --------------------------

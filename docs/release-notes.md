@@ -1,3 +1,94 @@
+### 4.0.0-beta <small>- released 15.12.2026</small>
+
+<div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; margin: 1em 0;">
+<iframe src="https://www.youtube-nocookie.com/embed/QpUN7Xx8w7g" title="Physical Atmosphere² 4.0.0-beta" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0;" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe>
+</div>
+
+**The biggest update to Physical Atmosphere² so far.** We love getting lost in the physics of how light travels through an atmosphere, but we don't think you should have to do the same just to make a beautiful sky. This update is largely about bringing these two worlds together – making the atmosphere more physically accurate, while making it considerably easier and more enjoyable to work with.
+
+![An aurora above a layer of clouds](img/release-notes/4.0.0-beta-speed.webp)
+
+**Made for artists.** One of the things we wanted to rethink was how artists interact with a physically based atmosphere. Together with other artists, we rebuilt the interface from the ground up. The new Artistic layout lets you think in terms of colors, intensities, sizes and positions rather than physical coefficients. For those of you who enjoy digging into the physics as much as we do, the Scientific layout is just one click away. The nice thing is that both layouts drive the exact same atmosphere.
+
+![High clouds after sunset](img/release-notes/4.0.0-beta-clouds.webp)
+
+**A whole new approach to clouds.** Clouds have been a particularly big part of this update. We wanted to make something that is easy to art-direct without losing the complexity and variety of real clouds. Each cloud layer can now be controlled with just three sliders – how much, what kind and how varied. We also developed a new cloud shading model that better captures how light travels through clouds, giving them a much more natural sense of depth and brightness. And for those who like to get their hands dirty, there is now a dedicated Cloud Editor where you can build and shape your own cloud types.
+
+![City lights below clouds at night](img/release-notes/4.0.0-beta-artists.webp)
+
+**Making things faster.** A considerable amount of work went into things you won't necessarily see. We rewrote the core of the renderer to make it faster, more responsive and less demanding on graphics memory. Ideally, you shouldn't have to think about the add-on much at all while working on your scene.
+
+![An aurora at the edge of the planet](img/release-notes/4.0.0-beta-features.webp)
+
+**And a few things we simply thought would be cool.** Auroras that illuminate the clouds and the ground beneath them. City lights that resolve into individual streets and lamps as you get closer. The ability to build your own planet using your own maps, or scale an entire world down to fit inside your scene.
+
+![City lights as single lamps below clouds at night](img/release-notes/4.0.0-beta-city-lights.webp)
+
+There is something particularly satisfying about building a tool that lets you play with nature at this scale. We hope you have as much fun exploring it as we had making it.
+
+`new:`{: .label-new }
+
+- **Artistic and Scientific layouts.** Artistic is the default. It shows colors, intensities, sizes and positions, with names that agree with the Sky Texture of Blender. Scientific shows all controls and the physical models. The two layouts change the same scene, and the picture stays the same when you change the layout.
+- **New clouds.** The clouds have a low layer of heaped clouds and a high layer of layered clouds. For each layer you set the **Coverage**, the **Type** and the **Variation**. The Type slider goes from Fair Cumulus to Stratus in the low layer, and from Cirrus to Cirrostratus in the high layer.
+- **Delta-P1 clouds.** The clouds use a new rendering model for the sunlight in a cloud. The light spreads through the cloud from its sunlit side to its far side, and it comes out through the sides. The parts of a cloud that stick out have darker edges. The clouds have their physical brightness. We made this model and tested it first in the game Kitten Space Agency. We thank the Kitten Space Agency team for the testbed.
+- **Cloud Editor.** A new tab in the sidebar changes each cloud type: its pattern, its base, its thickness, its height profile, its density and its erosion. You can save a cloud type or a full preset as a file.
+- **Aurora.** The aurora has three layers: a green curtain, a red top and a violet border. It lights the air, the clouds and the ground below it. **Overhead** puts the aurora in your sky at each place and each hour. **On Planet** puts it on the real ring around the magnetic pole.
+- **Day / Night Contrast.** One slider in Exposure & Color sets how far apart day and night are. With a low value, you can move the sun below the horizon and see the twilight and the stars with no change of the exposure. The slider works as an auto exposure does: the picture becomes brighter when the light of the sun and the moon decreases. The sky itself does not change. Thus the lights of your scene become brighter against the sky at night, as they do for a camera.
+- **Your own colors for the sky.** Sun, Air, Aerosols, Ozone and Airglow each have a **Realistic | Artistic** switch. Artistic shows a color and an intensity for you to set. A red air color gives a sky as on Mars.
+- **World Scale.** The Observer section can make the world smaller in the scene, from 1:1 to 1:1,000,000. At 1:1,000 one Blender unit is one kilometre. The light and the look stay real, and a camera in orbit stays steady. **Scale Altitude** keeps the height of your scene above the ground when the scale changes.
+- **Make your own planet.** The ground accepts your own maps of a full planet. There are slots for the color, the height, the roughness of the ground and of the water, the emission and the night lights. Thus you can replace the Earth with a planet of your own. An emission map gives light such as lava. Land reflects the light as real ground does.
+- **City lights as points.** **Detail** in the Night Lights of the ground breaks the light of the night map into streets and single lamps. The total light stays the same.
+- **More controls for the Moon.** **Moon Color** tints the Moon and its light. The Moon lights the clouds at night, and **Moon Cloud Shadows** lets the clouds shade each other from the Moon.
+- **Flight paths of the ISS and of Apollo 17.** The Flight Path section also reads files of two-line element sets (`.tle`).
+- **Reset for each section.** The `Reset` button at the end of a section puts its values back. It does not change an `On | Off` switch. Backspace above a field puts one value back to its default.
+- **Copy to Manual.** In the Earth mode of the Observer, this button keeps the current sky and lets you place the sun, the moon and the planets yourself.
+- **A choice of objects for Object Shadows.** In the Scientific layout, **Objects** selects the meshes that cast shadows onto the ground, the sun shafts and the clouds: all objects, one collection, or all but one collection.
+
+`improvements:`{: .label-improvements }
+
+- **A new atmosphere starts with the Moon and the stars on.** Day / Night Contrast starts at 0.1. Thus the stars show when the sun goes down.
+- **Twilight is as dark as the real twilight.** The sky after sunset was two to three times too bright. Now the stars come out at the correct time.
+- **Truer colors at a low sun.** Sunsets are less red, and the light on the ground at a low sun has the correct brightness and color.
+- **Less haze in a new atmosphere.** The default is a clear day. A scene that you saved keeps its haze.
+- **Truer light below clouds.** The ground and the air below clouds get their real light, and the ground lights the clouds from below.
+- **City lights have their real brightness from orbit.** Before, they were much too bright. With a height map, the city lights do not show on the water.
+- **Add Atmosphere does not change the clip range of the viewport.**
+- **Shorter waits.** Blender does not stop when you set Aurora on or off. The first time that you set Clouds on is three times faster than before in the tests. The viewport is smoother while you move the sun or play the timeline.
+- **Less graphics memory.** With Clouds off, a 4K viewport uses approximately 500 MB less.
+- **New tooltips.** Each tooltip is short and says what the control does.
+- **One layout for Exposure & Color.** In the Artistic layout, the section shows all its controls. The `Simple | Advanced` switch of the section is removed.
+- **A switch for the full-resolution sky.** The add-on draws the sky that the camera sees at the full resolution of the screen. **Rectangle Renderer** in the Quality section of the Scientific layout sets this on or off. It is on by default, as before. With the switch off, the sky is a panorama image of a lower resolution. The panorama shows the air and the clouds, but not the sun disc, the moon, the stars, the planets and the ground.
+- **The sample counter shows Sample.** The counter at the top left of the viewport shows `Sample 64/64`, as Cycles does.
+- **Atmosphere at Off removes only the air.** The clouds, the airglow, the aurora and the ground stay.
+- **The sun of a new atmosphere is 20 degrees above the horizon.** Before, it was 5 degrees.
+- **Removed.** The Simple layout, the Quality presets (Potato to NASA), the Cloud Maps box and the Silver Lining slider are removed. The Scientific layout has the Quality settings. The Artistic layout has no Quality section.
+
+`fixed:`{: .label-fixed }
+
+- In Blender 5.3 the sky does not move against the scene when the camera is far from the world origin.
+- A Render Animation does not draw the sky one frame behind the camera.
+- The sample counter of the viewport gets to its end. Before, it stopped at a low number and the viewport did not come to rest.
+- In the camera view, the sky agrees with the camera frame to the pixel.
+- The sun lamp obeys Air and Aerosols at Off. Before, the lamp kept the warm color and the dimming of the air.
+- A background job that calls `sys.exit()` ends with no error.
+
+`research:`{: .label-research }
+
+- **The first time that you set Clouds on, Blender stops for approximately 40 seconds.** This occurs one time after you install or update the add-on, or after you update the graphics driver. Subsequent switches take approximately 2 seconds.
+- **Clouds are slow in the viewport.** While you move the camera, the clouds are soft. The picture becomes sharp when the camera stops.
+- **Blend into Atmosphere is experimental.**
+
+**Before you update**
+
+Version 4.0.0-beta requires **Blender 5.2 or newer**. It requires the **Vulkan** backend on Windows and Linux. A scene from 3.0 opens in this version.
+
+!!! note "Your clouds will look different"
+    The clouds are a new system with two layers and eight cloud types. A scene that you made with 3.0 opens with the new clouds, and you must set them again. The download of live weather, the fog and the rain are not in this version.
+
+!!! note "OpenGL is not supported"
+    On OpenGL the panel shows a warning. Go to `Preferences > System > Display Graphics > Backend`, select Vulkan and start Blender again. On macOS the add-on uses Metal.
+
+
 ### 3.0.11-beta <small>- released 02.12.2026</small>
 
 `fixed:`{: .label-fixed }

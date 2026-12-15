@@ -1,294 +1,782 @@
-
-
 !!! tip ""
-    Hey👋, first time here? You can find the installation guide and first run in the [getting started](/physical-atmosphere/getting-started/) section.
+    Is this your first time here? The [Getting Started](getting-started.md) page shows how to install the add-on and how to add an atmosphere.
 
-This page follows the panel from top to bottom, as of **3.0.8-beta**. The add-on has two interface layouts, picked at the top of the panel: **Simple** shows the everyday controls, **Scientific** shows everything. Each section starts with what you see in Simple; controls marked *Scientific* only appear in that layout.
+This page follows the panel from the top to the bottom. It describes version **4.0.0-beta**. The [Glossary](glossary.md) page explains the technical terms with pictures.
 
-* [Sky & Observer](#sky-observer)
-* [Camera Settings](#camera-settings)
+* [The panel](#the-panel)
+* [Sun](#sun)
 * [Atmosphere](#atmosphere)
 * [Clouds](#clouds)
-* [Cloud Maps](#cloud-maps)
-* [Sun, Moon & Planets](#sun-moon-planets)
-* [Ground / Earth](#ground-earth)
+* [Planets](#planets)
+* [Moon](#moon)
 * [Stars](#stars)
-* [Rendering Settings](#rendering-settings)
+* [Airglow](#airglow)
+* [Aurora](#aurora)
+* [Light Pollution](#light-pollution)
+* [Observer](#observer)
+* [Ground](#ground)
+* [Objects](#objects)
 * [Flight Path](#flight-path)
 * [Overlay](#overlay)
+* [Exposure & Color](#exposure)
+* [Quality](#quality)
 
-!!! note "Adding the atmosphere leaves your scene alone"
-    Since 3.0.8 the add-on does not change your exposure, your white balance or your viewport when you press `Add Atmosphere`. Its Exposure slider simply picks up the value your scene already had, and `Remove Atmosphere` restores whatever the add-on did change, such as your previous world and colour settings.
-
-
-
-## Sky & Observer
-
-This is where you decide where the sun is. There are two ways to work:
-
-**Artistic** — you place the sun by hand. Perfect when you care about the picture, not the calendar.
-
-**Earth** — you give a real place, date and time, and the add-on computes where the sun, moon and planets actually are in the sky.
-
-### Artistic mode
-
-- **Sun rotation** — `Horizontal` and `Vertical` angles. You can also grab the sun handle in the viewport and drag it, or rotate the sun lamp itself: the sun follows. The moon has its own rotation in the [Moon](#moon) section.
-- **Observer** — `Lat`, `Lon` and `Altitude` still matter for the look of the sky (they affect the atmosphere and the stars), even when the sun is placed by hand. Altitude can be typed in kilometres or in metres; the two fields are the same value.
-- **North Offset** — turns the whole modelled world (sun, moon, planets, stars, cloud map, ground and compass) about the vertical, so true north can sit at any angle from the scene's +Y axis. Useful when imported geometry, such as a building or a GIS model, has its own orientation.
-- **Body scale** *(Scientific)* — one `Distance` / `Radius` pair scales all celestial bodies at once. Great for dramatic oversized moons. `Scale Earth` extends the scaling to the planet itself, and `Sun Energy Conservation` keeps the scene brightness sensible while you scale.
-
-### Earth mode
-
-- **Location** — press the search button to pick a city from the built-in list, or use the auto-detect button to find where you are (requires internet).
-- **Coordinates** — latitude and longitude, if you'd rather enter them directly. *Scientific* adds a text field that takes coordinates pasted from an online map.
-- **North Offset / Altitude** — as in Artistic mode. Go up far enough and you'll see the sky darken and the horizon curve.
-- **Time / Date** — the moment you're rendering. The clock button sets the current date and time. An info box below shows the resolved date, local time and UTC time.
-- **UTC Offset / Daylight Savings** *(Scientific)* — time-zone corrections, for when the automatic zone isn't the one you want.
+!!! note "The add-on does not change your scene"
+    When you click `Add Atmosphere`, the add-on keeps the exposure, the white balance and the viewport of your scene. `Remove Atmosphere` restores the world and the color settings that the scene had before.
 
 
 
-## Camera Settings
+## The panel
 
-Controls how bright the sky is on screen and how the picture is developed. In the Simple layout this section is called **Post Processing**, and its header carries the exposure mode.
+The panel is in the sidebar of the 3D Viewport, on the `Atmosphere²` tab. The same panel is in `Properties > World`.
 
-### Exposure
+![The panel in the Artistic layout, with all sections closed](img/documentation/panel.png){ width="300" loading=lazy }
 
-Pick an **Exposure Mode**:
+### Layouts
 
-- **Exposure** (the default) — one `Exposure (EV)` slider. Up is brighter, down is darker. In daylight it shows the same number as Blender's own *Color Management → Exposure*, and the two move together: change either one, the other follows.
-- **Auto** — the add-on meters the scene the way a camera does, and the slider shows the metered value. Dark scenes are allowed to stay dark, and the viewport eases into changes like an eye would, while renders use the settled value.
-    - `Meter` chooses what is measured. *Sky* meters the atmosphere the camera sees. *Viewport* meters what the Rendered viewport actually shows, your objects, lamps and glowing materials included, so an interior is not exposed for the sky behind it (it needs a 3D viewport in Rendered shading). *Incident* works like a handheld light meter: it exposes for the light falling on the scene and ignores what is in frame.
-    - `Compensation (EV)` brightens or darkens the metered result.
-    - *Scientific* adds the adaptation curve: `Adaptation` (how much of a dark scene Auto brightens), `Adaptation Speed (s)` and `Full Adaptation Above (EV100)`.
-- **Physical Camera** *(Scientific)* — set it like a real camera: `Aperture`, `Shutter Speed`, `ISO` and an `Exposure Bias (EV)` for fine-tuning.
+Two buttons at the top of the panel select the layout:
 
-### White Balance (K)
+- `Artistic` shows the controls that an artist uses most: colors, intensities, sizes and positions. This layout is the default.
+- `Scientific` shows all controls. It adds the physical models, the coefficients and the [Quality](#quality) section.
 
-Pick the preset that matches the light in your scene and that light is neutralised: the low presets, from `2000 K (Candlelight)`, cool down warm light such as candles, tungsten or a sunset; the high ones, up to `12000 K (Blue Shade)`, warm up the bluish light of shade and overcast skies. The default, `6500 K (Neutral / Off)`, applies no shift at all and leaves your scene's own white balance alone. `Auto` takes the white point from the actual light falling on the scene (sun, sky and moon), follows the sun live, and shows the temperature and tint it arrived at.
+The two layouts change the same scene. You can change the layout at any time, and the picture stays the same.
 
-### Range *(Scientific)*
+Some controls have a different name in the Scientific layout. This page gives the two names.
 
-`Range (Night 0 – Day 1)` places the add-on's internal brightness window: bright daylight at one end, a dark night at the other. It never changes how bright the picture looks. `Auto` is on by default and places the window from the brightest thing the render has to hold. Leave it on unless you have a reason not to: with the window parked at the day end, a night sky (Milky Way, stars, airglow) is too faint to be stored, however high you push its brightness. `Sun-safe placement` keeps room for the sun's reflections on your objects whenever the sun is up.
+On this page, two marks show where a control is:
 
-The info box underneath reads the exposure out as a photographic `EV100` value with a plain description ("Bright direct sunlight, clear sky"), plus the current world offset.
+- *(Scientific)* marks a control that only the Scientific layout shows.
+- *(Advanced)* marks a control that the Artistic layout shows only when the section is set to `Advanced`. The Scientific layout always shows it.
 
-### Blend Objects into Atmosphere
+### Sections
 
-An experimental compositing mode where your 3D objects are blended into the atmosphere by the add-on: distant objects pick up the same haze and light as the sky around them, with a clean silhouette. Tonemapping is then handled by the add-on (a `Tonemap` dropdown replaces the two rows below), and Blender's Color Management has no effect while it is enabled. In the Scientific layout the toggle is called `Composite 3D Scene (Experimental)` and adds an `Object Coverage` choice.
+The panel has four parts. Each part has sections:
 
-### Color Management
+- **Sky** has Sun, Atmosphere, Clouds and Planets.
+- **Night Sky** has Moon, Stars, Airglow, Aurora and Light Pollution.
+- **Scene** has Observer, Ground, Objects, Flight Path and Overlay.
+- **Picture** has Exposure & Color. The Scientific layout adds Quality.
 
-`View Transform` and `Look` are Blender's own settings, surfaced here for convenience.
+Click the name of a section to open it or to close it.
+
+### Switches
+
+Most sections and groups start with a row of buttons:
+
+- `On | Off` sets a section or a group on or off. A section that is off keeps its values.
+- `Off | Simple | Advanced` does the same. `Simple` shows the main controls. `Advanced` shows all controls of the section.
+- `Realistic | Artistic` selects the source of a color or of an intensity. `Realistic` uses measured data of the Earth. `Artistic` shows the color and the values for you to set.
+
+### Values
+
+For an intensity, a size or a density, the value 1 is the real value. For example, a `Sun Size` of 2 shows the sun at two times its true size.
+
+### Reset and default values
+
+Each section has a `Reset` button at its end.
+
+- `Reset` puts the values, the colors and the choices of the section back to the values of a new atmosphere.
+- `Reset` does not change an `On | Off` switch. A section that is on stays on. A group that is off stays off.
+- To put one value back to its default, hold the pointer above the field and press ++backspace++.
+- Press ++ctrl+z++ to undo a reset.
+
+The button at the left of `Reset` opens this page.
+
+### The end of the panel
+
+The last rows of the panel show the status of the add-on and its version. `Remove Atmosphere` removes the atmosphere from the scene.
+
+
+
+## Sun
+
+This section sets the direction, the light and the size of the sun. The switch at the top of the section shows or hides the sun.
+
+![The Sun section in the Artistic layout](img/documentation/sun.png){ width="300" style="vertical-align: top;" loading=lazy } ![The Sun section in the Scientific layout](img/documentation/sun-scientific.png){ width="300" style="vertical-align: top;" loading=lazy }
+
+*Left: the Artistic layout. Right: the Scientific layout.*
+
+- `Light` selects the light of the sun. `Realistic` is the real sun. `Artistic` adds `Sun Color` and `Sun Intensity`.
+- `Sun Intensity` scales all that the sun lights. The value 1 is the real sun.
+- `Sun Elevation` is the height of the sun above the horizon.
+- `Sun Rotation` turns the sun around the horizon.
+- `Sun Size` shows the sun larger or smaller than its true size. The position of the sun does not change.
+
+`Sun Elevation` and `Sun Rotation` show when the [Observer](#observer) is set to `Manual`. You can also drag the handle of the sun in the viewport. When the Observer is set to `Earth`, the date and the place set the direction of the sun.
+
+### Sun in the Scientific layout
+
+The Scientific layout has the groups `Direction`, `Light`, `Disc`, `Scene Lamp` and `Readout`.
+
+- `Direction` has `Vertical` and `Horizontal`. They are the same values as `Sun Elevation` and `Sun Rotation`.
+- `Light` is a list of four sources. `Realistic` is the measured spectrum of the real sun. `Blackbody` is a glowing body with a `Temperature (K)`. `Blender Sun` is the sun of the Sky Texture of Blender. `Artistic Sun` has a `Color` and a `Brightness`.
+- `Spectral Samples` is the number of wavelengths that the add-on uses for the sunlight.
+- `Size` in the `Disc` group is the same value as `Sun Size`.
+- `Energy Conservation` keeps the light of the sun the same when the disc becomes larger. The larger disc is then less bright.
+- `Distance (km)` and `Radius (km)` set the distance and the radius of the sun when the Observer is set to `Manual`.
+- `Scene Lamp` holds a Sun light of your scene. The add-on keeps the direction and the angular size of this light the same as the sun.
+- `Create Synced Sun Lamp` *(empty slot)* makes such a light. When the slot is empty, Blender uses the sun of the world.
+- `Physical Energy` *(with a light in the slot)* sets the strength and the color of the light from the atmosphere. Thus the light becomes weak and red when the sun is low.
+- `Readout` shows the radiance, the luminance and the illuminance of the sun, and the solar constant.
+
+Read more on Wikipedia: [black-body radiation](https://en.wikipedia.org/wiki/Black-body_radiation), [solar constant](https://en.wikipedia.org/wiki/Solar_constant), [luminance](https://en.wikipedia.org/wiki/Luminance), [illuminance](https://en.wikipedia.org/wiki/Illuminance).
 
 
 
 ## Atmosphere
 
-The air itself. The checkbox in the header turns the whole atmosphere layer on or off.
+This section sets the air of the planet. The switch at the top of the section sets the air, the aerosols and the ozone on or off together. The clouds, the airglow, the aurora and the ground stay.
 
-- **Pollution** — a slider through real types of air, from the cleanest (Antarctic) to the dirtiest (Urban). The name of the current profile is shown on the slider.
-- **Haze** — how much of that dust, smoke and salt is in the air. Low values give crystal-clear air; high values give thick haze.
-- **Artistic Sky Color** — replaces the physical blue of the sky with a colour of your choice. `Color` sets the balance between red, green and blue, `Strength` how thick the air scatters. Redder gives a Mars-like sky, white a colourless grey haze. Off means real air.
-- **Atmospheric Refraction** — the air bends light near the horizon. This is what makes the sun flatten and lift as it sets, lets you see it slightly after it has geometrically set, and produces mirages. Off by default; one checkbox turns it on.
+![The Atmosphere section in the Artistic layout](img/documentation/atmosphere.png){ width="300" style="vertical-align: top;" loading=lazy } ![The Atmosphere section in the Scientific layout](img/documentation/atmosphere-scientific.png){ width="300" style="vertical-align: top;" loading=lazy }
+
+*Left: the Artistic layout. Right: the Scientific layout.*
+
+### Air
+
+The air gives the sky its blue color by day and its red color at sunset.
+
+- `Off | Realistic | Artistic` selects the air. `Realistic` is the air of the Earth.
+- `Color` *(Artistic air)* is the color that the air scatters. A redder color gives a sky as on Mars. White gives a gray haze.
+- `Density` *(Artistic air)* is the quantity of air. The value 1 is the air of the Earth.
+- `Scale Height (km)` *(Artistic air)* sets how high the air goes. The value 8.46 is the air of the Earth.
+
+### Aerosols
+
+Aerosols are the dust, the smoke and the salt in the air. They make the haze.
+
+- `Off | Realistic | Artistic` selects the aerosols. `Realistic` uses measured types of air.
+- `Density` is the quantity of haze. The value 0.3 is a clear day. The value 1 is a hazy day.
+- `Color` *(Artistic aerosols)* is the color that the haze scatters.
+- `Scale Height (km)` *(Artistic aerosols)* sets how high the haze goes. A low value gives a thin layer near the ground.
+- `Anisotropy` *(Artistic aerosols)* sets where the haze glows. A high value collects the glow around the sun. A low value spreads the glow across the sky.
+
+### Ozone
+
+Ozone makes the blue of the twilight and of the zenith deeper.
+
+- `Off | Realistic | Artistic` selects the ozone. `Realistic` is the ozone of the Earth.
+- `Density` is the quantity of ozone. The value 1 is a typical quantity for the Earth.
+- `Color` *(Artistic ozone)* is the color that the ozone leaves in the light.
+
+### Refraction
+
+The air bends the light near the horizon. Thus the low sun becomes flat, and it stays visible for a short time after it sets. Refraction is off in a new atmosphere.
+
+- `Strength` scales the bend of the light. The value 1 is the real bend.
+- `Mirage` adds a layer of warm air that makes a mirage of the low sun. The choices are `Off`, `Weak`, `Duct` and `Strong`.
+- `Shimmer` moves the picture as hot air does. The edge of a low sun ripples and the stars twinkle.
+- `Green Flash` splits the colors at the rim of the low sun.
 
 ### Atmosphere in the Scientific layout
 
-- **Multiple Scattering** — light bouncing around in the air more than once. Keeps the sky from looking too dark, especially around sunset. Normally you leave this on.
-- **Atmospheric Refraction**, in full: `Strength` exaggerates or reduces the bending. `Ray March` bends rays step by step, which is what mirages, the view from orbit and lifted ground need. `Mirage Layers` adds the thermal structure near the ground: `Ground ΔT (K)` for sun-heated ground (the low "reflection" of an inferior mirage) or a cold surface (looming), and an `Inversion` layer higher up with presets after real simulated sunsets (*Mock Mirage*, *Duct*, *Sub-duct / Santa Ana*) or a *Custom* one, optionally with slow `Waves` running through it. `Shimmer` is heat haze: the rippling edge of a low sun and twinkling stars, driven by turbulence strength, `Wind` and `Updraft`, with `Heat Blur` for the soft part. `Dispersion (green flash)` splits colours at the sun's rim, and `Sub-frame Dither` smooths banding where a mirage folds the sun.
-- **Rayleigh** — the scattering that makes the sky blue during the day and red at sunset. Below it sit the state of the air: `Rayleigh Model` (Earth air or a generic gas mix), `Sea-Level Air Temp`, `Pressure`, `Gravity`, `Relative Humidity` and `CO2 Mole Fraction`, with an info box of the derived values.
-- **Aerosols** — `Aerosol Mode` (the OPAC presets, or fully manual), `Turbidity` and the `OPAC Profile` dropdown (the Simple layout's Pollution slider drags through the same profiles), plus an optional low haze layer (`Bump Peak`, `FWHM`, `Bump Amount`).
-- **Ozone** — the ozone layer's subtle influence on sky color: it deepens the blue of twilight. The monthly ozone value for your location and date is shown below the toggle.
-- **Light Pollution** — the glow of cities in the night air, lighting the sky and the undersides of clouds. `Constant` is a uniform city glow everywhere; `Night Lights Map` and `Night Map (Hemisphere)` make the glow follow the ground's [Emission](#ground) map, so real cities glow where they are (the Hemisphere version is the sharpest from ground level). `Gain` scales it. The glow shares the Emission tint, updates the moment you change it, and switches off together with Emission.
-- **Airglow** — the faint natural glow of the night sky itself, visible on clear moonless nights. `Scale` controls its strength; the three emission lines underneath are there for research.
+- `Multiple Scattering` is the light that scatters in the air more than one time. It prevents a sky that is too dark near sunset. Keep it on.
+- `Rayleigh` is the air. The choices are `Off`, `Earth Air` and `Coefficients`. `Coefficients` shows the scattering for red, green and blue, and `Scale Height (km)`.
+- `Aerosols` has the choices `Off`, `Realistic` and `Coefficients`.
+- `Profile` *(Realistic aerosols)* selects one of ten measured types of air, from `Antarctic` to `Urban`.
+- `Turbidity` is the quantity of haze. It is the same value as `Density` in the Artistic layout.
+- `Ozone` has the choices `Off`, `Earth` and `Coefficients`. `Amount` is the same value as `Density` in the Artistic layout.
+- `Refraction` has the choices `Off`, `Simple` and `Advanced`. `Simple` shows the controls of the Artistic layout. `Advanced` shows the controls below.
+
+The `Advanced` controls of `Refraction` are these:
+
+- `Ray March` bends each ray step by step through the air. Mirages, the view from orbit and the lifted ground need it.
+- `Mirage Layers` adds the layers of warm and cold air near the ground.
+- `Ground ΔT (K)` and `Layer Height (m)` set the layer at the ground. A positive value is ground that the sun heated.
+- `Inversion` adds a warm layer higher up. The choices are `None`, `Mock Mirage`, `Duct`, `Sub-duct / Santa Ana` and `Custom`.
+- `Base (m)`, `Thickness (m)` and `ΔT (K)` set the `Inversion` layer.
+- `Wave Height (m)`, `Wavelength (m)`, `Wave Vertical (m)`, `Wave Gain` and `Wave Steepness` put slow waves on the layers.
+- `Shimmer` has `Cn² (×1e-14)` for its strength, `Wind (m/s)`, `Wind From (°)`, `Updraft (m/s)` and `Heat Blur`.
+- `Dispersion (Green Flash)` is the same switch as `Green Flash`.
+- `Sub-Frame Dither` makes the bands smooth where a mirage folds the sun.
+
+Read more on Wikipedia: [Rayleigh scattering](https://en.wikipedia.org/wiki/Rayleigh_scattering), [aerosol](https://en.wikipedia.org/wiki/Aerosol), [ozone layer](https://en.wikipedia.org/wiki/Ozone_layer), [scale height](https://en.wikipedia.org/wiki/Scale_height), [atmospheric refraction](https://en.wikipedia.org/wiki/Atmospheric_refraction), [mirage](https://en.wikipedia.org/wiki/Mirage), [green flash](https://en.wikipedia.org/wiki/Green_flash), [astronomical seeing](https://en.wikipedia.org/wiki/Astronomical_seeing).
 
 
 
 ## Clouds
 
-Volumetric clouds, enabled with the checkbox in the section header.
+This section sets the volumetric clouds. The clouds are in two layers. The switch at the top of the section sets the clouds on or off.
 
-!!! note "The clouds are an interim system"
-    The clouds in the 3.0 betas are temporary. Development of the real cloud system is ongoing and they will be replaced in a later release, so treat the cloud controls as provisional.
+![The Clouds section](img/documentation/clouds.png){ width="300" loading=lazy }
 
-- **Coverage** — the master slider: how much of the sky is covered in clouds, from clear skies to overcast.
-- **Layers** — clouds live in three layers: `Layer 1 — Low (cumulus)`, `Layer 2 — Mid` and `Layer 3 — Cirrus`. Each has an enable checkbox, `Altitude (m)` and `Height (m)` (where the layer floats and how thick it is), and `Density Scale` (how dense, dark and opaque its clouds are).
+- `Preset` is a menu of cloud presets. `Default` is the preset that comes with the add-on.
+- `Cloud Editor` shows or hides the [Cloud Editor](#cloud-editor) tab of the sidebar.
 
-### Clouds in the Scientific layout
+### Global Settings
 
-The layers become tabs (`L0`, `L1`, `L2`, plus a `Rain` layer), and the selected layer shows everything:
+- `Clouds Rotation` turns the clouds around the axis of the planet. Use it to move a different part of the cloud map above the scene.
+- `Animation Speed` sets how fast the clouds move when the timeline plays. The value 1 is real time. The value 0 gives clouds that do not move.
 
-- **Placement** — `Altitude (m)` and `Height (m)`. `Show Cloud Profile` draws the layers' vertical profile over the 3D view.
-- **Layer Shape** — four sliders that sculpt the cloud silhouette: `Flat Base` (flat cumulus bottoms), `Crown Start` (where the puffy top begins), `Waist Erosion` (eats away the middle, leaving separate towers), `Crown Lean` (how few cells reach the top).
-- **Coverage** — `Global` is where on the planet this layer has clouds: none, the built-in map, or your own image. `Local` is the repeating weather pattern that shapes cloud fields around you, built-in or your own. `Local Coverage Exp` and `Coverage Filter` sharpen or soften it.
-- **Density & Material** — `Density Scale`, and `Droplet (µm)`: the size of the water droplets, which subtly changes how the clouds catch light.
-- **Shape Noise** — `Shape 1/m` is the size of the large cloud shapes (smaller values make bigger formations); `Shape Amount` is how strongly they erode the clouds.
-- **Wind & Skew** — `Skew Amount` / `Skew Curve` lean the clouds with altitude, like wind shear does; `Wind Phase` turns this layer's wind so decks can cross.
+### Layers
 
-Around the tabs:
+The list shows the two cloud layers:
 
-- **Map Strength** — blends between uniform coverage and the global cloud map.
-- **Shape Volume** — the resolution of the 3D noise the clouds are carved from, with a button to regenerate it.
-- **Local Coverage UV Repeat / UV Offset** and **Anti-Tiling** — the size and position of the repeating weather pattern, and hiding its repetition across large cloud fields.
-- **Animated Clouds / Time Scale** — whether the clouds move with the timeline, and how fast. `0` freezes the sky completely, negative values run it backwards.
-- **Cloud Optics (Mie)** — how strongly cloud droplets scatter and absorb light.
+- `Heaped clouds` is the low layer, from 1 km to 4 km. Its cloud types are Fair Cumulus, Cumulus, Altostratus and Stratus.
+- `Layered clouds` is the high layer, from 9 km to 11 km. Its cloud types are Cirrus, Cirrostratus, Cirrostratus B and Cirrostratus C.
 
-Wind, detail noise and turbulence controls join the section when `Density Model` (in [Rendering Settings](#rendering-settings)) is set to *Procedural (PA2)*.
+The eye button of a layer shows or hides the layer. A hidden layer keeps its values. Click a layer to see its settings below the list.
+
+### Coverage
+
+- `Amount` is the part of the sky that the layer covers, in percent. A new atmosphere has 50 % for each layer.
+- `Map` selects where on the planet the layer can have clouds. `None` gives the same coverage at all places. `Built-in` is the map of the add-on. `Custom` is your own image of the full planet.
+
+### Type
+
+- The `Type` slider selects the kind of cloud of the layer. The slider shows the name of the cloud type.
+- The value 0 is the first cloud type of the layer. The value 1 is the last cloud type. Between two cloud types, the clouds are a blend of the two.
+- `Variation` sets how much the kind of cloud changes from place to place. The value 0 gives the same kind at all places.
+- `Map` selects the map that `Variation` uses. `None`, `Built-in` and `Custom` are the choices. In a `Custom` image, black is the first cloud type and white is the last.
+
+A new atmosphere has a `Type` of 0 and a `Variation` of 0. Thus the low layer shows Fair Cumulus and the high layer shows Cirrus.
+
+### Cloud Editor
+
+The `Cloud Editor` button shows a second tab in the sidebar. On that tab you change the cloud types of each layer.
+
+![The Cloud Editor tab](img/documentation/cloud-editor.png){ width="300" loading=lazy }
+
+- `Preset` is the same menu as in the Clouds section. You can save the cloud types of the scene as a preset, and you can load a preset file.
+- The layer list selects the layer to change.
+- `Curl` moves the small forms of the clouds of the layer in swirls. It gives wisps.
+- `Sheet at a Distance` draws the far part of the layer as a thin sheet. Use it for flat layer clouds.
+- `Cloud Types` lists the four cloud types of the layer. Click a cloud type to change it.
+
+Each cloud type has these controls:
+
+- The name field holds the name of the cloud type. The `Type` slider of the Clouds section shows this name.
+- `Load` puts a cloud type file into the slot. `Save` saves the cloud type as a file.
+- `Pattern` is the image that gives the cloud type its forms across the sky.
+- `Set Tile Size (km)` is the length of one repeat of the patterns. All cloud types of the layer use this size.
+- `Base (km)` is the height of the base of the cloud type above the ground.
+- `Thickness (km)` is the distance from the base to the top. A thick cloud type renders slower.
+- `Height Profile` is a curve that sets the density of the cloud from its base to its top.
+- `Blend Profiles` blends the height profile of this cloud type into that of the next cloud type.
+- `Density (1/m)` sets how much light the cloud stops. A larger value gives a darker, more solid cloud.
+- `Erosion Depth` sets how deep the noise cuts into the cloud. The value 0 gives smooth forms. The value 1 gives ragged forms with holes.
+- `Edge Sharpness` sets how hard the edge of the cloud is.
+- `Reset Defaults` puts back the cloud type that comes with the add-on.
+
+In the Cloud Editor, ++backspace++ above a field gives the value that the cloud type came with.
+
+The `Global Settings` of the Cloud Editor apply to all cloud layers:
+
+- `Roundness` sets the shape of the small cloud forms. The value 1 gives round forms. The value 0 gives sharp creases.
+- `Octaves`, `Periods`, `Lacunarity` and `Persistence` set the noise that makes the small forms.
+- `Curl Size (km)` is the size of the swirls.
+- `Droplet Optics` makes the clouds scatter the sunlight as water droplets do. It adds the bright ring around the sun, the fogbow and the glory.
+
+You can show one cloud type alone across the full sky. While this view is on, the Clouds section shows a warning with an `Off` button.
+
+Read more on Wikipedia: [cumulus](https://en.wikipedia.org/wiki/Cumulus_cloud), [stratus](https://en.wikipedia.org/wiki/Stratus_cloud), [altostratus](https://en.wikipedia.org/wiki/Altostratus_cloud), [cirrus](https://en.wikipedia.org/wiki/Cirrus_cloud), [cirrostratus](https://en.wikipedia.org/wiki/Cirrostratus_cloud), [fog bow](https://en.wikipedia.org/wiki/Fog_bow), [glory](https://en.wikipedia.org/wiki/Glory_(optical_phenomenon)).
 
 
 
-## Cloud Maps
+## Planets
 
-*(Scientific; a box at the bottom of the Clouds section.)* Real weather for your clouds. Using your scene's date and time, the add-on downloads the matching global cloud forecast (GFS weather data) and turns it into coverage maps.
+This section shows the planets from Mercury to Neptune. `Off | Simple | Advanced` at the top of the section sets the planets on or off.
 
-- **Output location** — save the maps next to your .blend file (`Project`) or into a folder of your choice (`Custom Folder`). The folder in use is shown at the bottom of the box.
-- **Generate Cloud Map** — downloads the forecast nearest to your scene's date/time and builds the maps (requires internet). The download runs in the background with a `Cancel Download` button.
-- **Use as Cloud Coverage Maps** — plugs the generated maps into the cloud layers, so the sky above your chosen location matches the real weather for that moment.
+![The Planets section in the Artistic layout](img/documentation/planets.png){ width="300" style="vertical-align: top;" loading=lazy } ![The Planets section in the Scientific layout](img/documentation/planets-scientific.png){ width="300" style="vertical-align: top;" loading=lazy }
 
-!!! tip
-    Scene set to today, location set to your city, `Generate` + `Use`, and you're rendering under today's actual sky.
+*Left: the Artistic layout. Right: the Scientific layout.*
 
+- `Planets Size` shows the planets larger or smaller than their true size. Their positions do not change.
+- `Planets Intensity` scales the light of a planet that is too small to show a disc.
+- The row of planet names *(Advanced)* selects one planet. The controls below it are for that planet.
+- `Elevation` and `Rotation` *(Advanced)* place the planet when the [Observer](#observer) is set to `Manual`.
+- `Radius (km)` and `Distance (km)` *(Advanced)* set the size and the distance of the planet.
+- `Own Orientation` *(Advanced)* gives the planet a pole direction that you set.
 
+When the Observer is set to `Earth`, the planets are at their real positions for the place, the date and the time.
 
-## Sun, Moon & Planets
+### Planets in the Scientific layout
 
-Each body has its own section with a visibility checkbox in the header. The Moon is in both layouts; the Sun and Planets sections are *Scientific*.
+In the Scientific layout the section has an `On | Off` switch, and all its controls show. The groups are `Appearance`, `Gas Giant Haze`, `Saturn`, `Saturn's Rings` and `Distance & Size`.
 
-### Sun
-
-- **Distance / Radius (km)** — in Artistic mode, place and size the sun disc freely.
-- **Lamp / Physical Sun Energy** — the sun lamp the add-on keeps aligned with its sun. With `Physical Sun Energy` on, the lamp's strength and colour come from the atmosphere itself, sunset reddening included.
-- **Spectrum** — the sun's light spectrum: the measured solar spectrum (AM0), or a Blackbody model where you pick the temperature (useful for alien suns or stylized skies).
-- **Spectral Samples** — how finely the spectrum is sampled; higher is more accurate.
-
-An info box shows the sun's radiance and the illuminance it delivers.
-
-### Planets
-
-In Earth mode, Mercury through Neptune appear in their true positions for your location, date and time. In Artistic mode you can set each planet's distance and radius yourself. `PSF Brightness` scales the planets while they are points of light, `Sun Light` the brightness of a resolved disc, and `Haze Scattering` / `Haze SSS` the blue limb of the gas giants. Saturn's rings have their own group (their sunlit and unlit sides, and the light the planet and the rings throw on each other), a `Textured Disc` switch, and a `Saturn Ephemeris` choice: the *Accurate (Cassini era)* table puts Saturn exactly where the bundled Cassini flight paths expect it.
-
-### Moon
-
-The moon renders with its correct phase and its familiar face. In Earth mode its position follows the real sky; in Artistic mode you place it by hand with `Rotation` (or drag its handle in the viewport) and, in Scientific, can change its `Distance` and `Radius`. `Sun Light` and `Earth Light` scale the brightness of its sunlit side and of the earthshine on its dark side (1.0 is physical).
+- `Brightness` in the `Appearance` group is the same value as `Planets Intensity`. `Size` is the same value as `Planets Size`.
+- `Disc Brightness` scales the sunlight on a planet that shows a disc.
+- `Gas Giant Haze` has `Scattering` and `Scale Height`. They set the blue rim of the gas giants.
+- `Textured Disc` in the `Saturn` group shows Saturn with its bands.
+- `Position` *(Observer `Earth`)* selects the source of the position of Saturn. `Accurate (Cassini era)` agrees with the Cassini flight paths.
+- `Distance & Size` has a list of the planets. `Distance (km)`, `Radius (km)` and `Own Orientation` below the list are for the planet that you select.
+- `Saturn's Rings` has `Brightness`, `Unlit Side`, `Light from Saturn`, `Saturn Light Alignment` and `Ring Light on Saturn`. The value 1 is the real value for each.
 
 
 
-## Ground / Earth
+## Moon
 
-The planet under your feet, rendered by the add-on itself. The section is built around what you are making: a **Ground** and, if you want it, **Water**, each in its own box with an on/off checkbox. The checkbox in the section header switches the whole planet off, which leaves the world bottomless.
+The moon shows its correct phase and its real face. `Off | Simple | Advanced` at the top of the section sets the moon on or off.
 
-Earth textures are included. Pick *Image* for the Base Color or the Height, or tick Emission, and the slot fills itself with a map that ships with the add-on: NASA's Blue Marble (April), NASA's city lights, and real terrain from NOAA. Your own maps of Earth, Mars or something invented work just as well. A slot that already holds an image is never replaced.
+![The Moon section in the Artistic layout](img/documentation/moon.png){ width="300" style="vertical-align: top;" loading=lazy } ![The Moon section in the Scientific layout](img/documentation/moon-scientific.png){ width="300" style="vertical-align: top;" loading=lazy }
 
-!!! note "Physical brightness"
-    The ground is normalized physically, so it reads darker than a plain texture would. That is the correct value; compensate with `Exposure` or a higher `Brightness` rather than by scaling the light.
+*Left: the Artistic layout. Right: the Scientific layout.*
 
-### Ground
+- `Moon Elevation` and `Moon Rotation` place the moon when the [Observer](#observer) is set to `Manual`. You can also drag the handle of the moon in the viewport.
+- `Moon Size` shows the moon larger or smaller than its true size. The light of the moon does not change.
+- `Sunlight on Moon` scales the brightness of the sunlit side.
+- `Moon Color` multiplies the color of the moon. White keeps the moon as it is.
+- `Earthshine` *(Advanced)* scales the faint light on the dark side.
+- `Moonlight on Scene` *(Advanced)* scales the light of the moon on the sky, the ground and the clouds. The disc of the moon does not change.
+- `Moon Cloud Shadows` *(Advanced)* lets the clouds shade each other from the moon, as they do from the sun. It costs render time only on moonlit clouds.
+- `Radius (km)` and `Distance (km)` *(Advanced)* set the size and the distance of the moon when the Observer is set to `Manual`.
+- `Own Orientation` *(Advanced)* gives the moon a pole direction and a `Spin` that you set.
 
-- **Base Color** — *Color* is one colour for the whole ground. *Image* is a colour map of the planet, seen from altitude; `Brightness` scales it to a believable surface brightness (satellite imagery is brighter than real ground, about 0.5 is physically plausible).
-- **Bounce Tint** *(Scientific, with an image)* — the colour of the light the ground bounces back into the sky and onto cloud bases. With *Color*, the ground colour does this job itself.
-- **Emission** — tick it for city lights and other night-side glow, faded in around dusk, with a tint and a `Strength`. The same map drives [Light Pollution](#atmosphere-in-the-scientific-layout).
-- **Height** — *Flat* is a smooth planet. *Image* is terrain elevation: mountains catch the light, and water finds its place by itself (see Water below).
-- **Roughness** — `0` is mirror-sharp, higher values give a broad, soft sheen. **Specular** *(Scientific)* adds the sheen of wet ground, ice sheets or salt flats; `0` is off.
+When the Observer is set to `Earth`, the moon is at its real position.
 
-**Image slots** look like Blender's own: the usual picker and an *Open* button for your own files. Next to them is a **download button** for more maps straight from NASA: other months of the Blue Marble (the snow and the greenery follow the seasons), higher resolutions up to 2 km per pixel, and NASA's older 8-bit terrain. Downloads need Blender's online access and run in the background with a Cancel button. Nothing downloads twice: if a map is already on your disk the button says **Apply** and works offline. Downloaded maps are kept in the same maps folder as the [Cloud Maps](#cloud-maps).
+In the Scientific layout the section has an `On | Off` switch, and all its controls show. The controls have shorter names and are in three groups:
 
-**Height Mapping** *(Scientific)* — how the height image is read: `Terrain Range (m)` is how tall the terrain is, `Zero Level (m)` where sea level sits in the data. For the included and downloaded maps both are filled in for you. `Height Normals` lets the relief show in the lighting, `Bicubic Sampling` smooths coarse maps, and the `Color Space` of a height map should stay on `Non-Color`.
+- `Direction` has `Vertical`, `Horizontal` and `Own Orientation`. `Vertical` and `Horizontal` are the same values as `Moon Elevation` and `Moon Rotation`.
+- `Light` has `Sunlight`, `Earthshine`, `Color`, `Light on Planet` and `Cloud Shadows`. `Light on Planet` is the same value as `Moonlight on Scene`.
+- `Disc` has `Size`, `Distance (km)` and `Radius (km)`.
 
-### Surface Grid *(Scientific)*
-
-An optional reference grid inside the Ground box, doubling as a scale reference and a mapping check. Choose the `Type` (*Local (metric)*, *Cube-Sphere* for orbital views, or a true *Latitude / Longitude* graticule), the `Cell` size (metres, or degrees for the graticule), `Ink` for line strength and up to three levels of `Major` lines. `Draw` decides how the grid meets the surface: *On Ground* (the lines dive under the water and fade with depth), *Over Everything* (on land and sea alike) or *Chart Only* (a clean map with no shading). `Geo-Anchored` locks the grid to the planet rather than to the scene.
-
-### Water *(Scientific)*
-
-In the Simple layout water is simply on, with sensible defaults. Scientific shows its box:
-
-- **Level (m)** — where the water stands. With a height map, the sea appears wherever the land lies below this level, so there is no mask to paint: raise it to flood the coasts, lower it to drain the seas. Without a height map, any Level above zero covers the whole planet in water.
-- **Base Color** — the colour deep water tends to.
-- **Roughness** — of the water surface, which spreads or tightens the sun and moon glints.
-- **Extinction (1/m)** — how quickly light fades with depth, per colour. The defaults are real: red dies within metres, blue only after a hundred, which is why shallow water is turquoise and deep water blue. Raise all three for murky water.
-- **Shore Softness** — the width of the coastline in pixels. `0` is a hard, exact coastline.
-
-### Reflections *(Scientific)*
-
-- **Atmosphere Reflection** — more accurate sky reflections on water and shiny ground, most noticeable near the horizon. It costs an extra rendering step, and is on by default.
+Read more on Wikipedia: [lunar phase](https://en.wikipedia.org/wiki/Lunar_phase), [earthshine](https://en.wikipedia.org/wiki/Earthlight_(astronomy)).
 
 
 
 ## Stars
 
-The real night sky: stars appear in their correct positions for your location, date and time.
+The stars are at their real positions. `Off | Simple | Advanced` at the top of the section sets the stars on or off.
 
-- **Stars Type** — *Points* (the default) draws every star as one clean pixel at any zoom. *PSF* draws a soft star image, so bright stars grow a small disc and a halo; it adds `Quality` (from *Draft* to *Precise*) and `Star Image (arcmin)`, the size of a star's image. Planets too small to show a disc follow the same choice.
-- **Brightness** — how prominent the stars are. `1.0` is physically exact, which reads faint on screen at ordinary night exposures; the default is 10.
-- **Starlight in Atmosphere** — the faint light the stars themselves add to the night air and the ground.
-- **Milky Way** — tick it and NASA's galaxy map (without stars, the add-on draws its own) fills the slot. It follows the Stars checkbox. The slot works like the [ground's image slots](#ground): your own panorama through the picker, or sharper 4k and 8k versions from the download button. `Coordinates` says how your panorama is laid out (*Galactic* is the usual Milky Way panorama, *Celestial* matches star maps), and `Milky Way Brightness` scales it, with `1.0` being physical.
+![The Stars section in the Artistic layout](img/documentation/stars.png){ width="300" style="vertical-align: top;" loading=lazy } ![The Stars section in the Scientific layout](img/documentation/stars-scientific.png){ width="300" style="vertical-align: top;" loading=lazy }
+
+*Left: the Artistic layout. Right: the Scientific layout.*
+
+- `Stars Intensity` scales the brightness of the stars. The value 1 is the real brightness. Increase it when the stars are too faint at your exposure.
+- `Sky Orientation` tips the stars and the Milky Way. `Sky Spin` turns them around the pole of the sky.
+- `Points | Glow` *(Advanced)* selects how the add-on draws a star. `Points` draws each star as one sharp pixel. `Glow` draws a soft star image, and a bright star gets a small disc and a halo.
+- `Star Size (arcmin)` *(Advanced, `Glow`)* is the size of the star image.
+- `Starlight in Air` *(Advanced)* scales the faint light that the stars add to the air and to the ground.
+- `Milky Way` has its own `On | Off` switch and an `Intensity`. The value 1 is the real brightness.
+- `Texture` *(Advanced)* holds the image of the Milky Way. The download button next to the slot gets sharper versions from NASA.
 
 !!! tip "A night sky that stays black"
-    If the Milky Way and stars stay dark however high you push their brightness, check `Range` in [Camera Settings](#range-scientific): its `Auto` should be on.
+    At a daylight exposure the stars are too faint to see. Decrease `Day / Night Contrast` in [Exposure & Color](#exposure), or increase the exposure.
+
+### Stars in the Scientific layout
+
+In the Scientific layout the section has an `On | Off` switch, and all its controls show.
+
+- `Stars Type` has the choices `Points` and `PSF`. `PSF` is the same as `Glow`.
+- `Quality` *(`PSF`)* goes from `Draft` to `Precise`. A higher quality draws more of the halo and costs more.
+- `Star Image (arcmin)` is the same value as `Star Size (arcmin)`.
+- `Brightness` is the same value as `Stars Intensity`. `Starlight MS` is the same value as `Starlight in Air`.
+- `Spin` below `Sky Orientation` is the same value as `Sky Spin`.
+- `Coordinates` *(`Milky Way` on)* tells the add-on how your Milky Way image is laid out. `Galactic` is the usual Milky Way panorama. `Celestial (equatorial)` agrees with star maps.
+
+Read more on Wikipedia: [Milky Way](https://en.wikipedia.org/wiki/Milky_Way), [point spread function](https://en.wikipedia.org/wiki/Point_spread_function), [galactic coordinates](https://en.wikipedia.org/wiki/Galactic_coordinate_system), [equatorial coordinates](https://en.wikipedia.org/wiki/Equatorial_coordinate_system).
 
 
 
-## Rendering Settings
+## Airglow
 
-Everything here trades quality against speed. The easiest way is the **Quality** preset dropdown, always visible in the section header: `Potato` to `NASA` sets everything below in one go. Expanding the section reveals the per-category presets (`Resolution`, `Reflections`, `Atmosphere`, `Clouds`); in the Simple layout, called **Quality**, that is the whole section. Change any individual value in Scientific and the preset shows `Custom`.
+Airglow is the faint light of the night sky itself. You can see it on a clear night with no moon. The switch at the top of the section sets the airglow on or off.
 
-The sky is rendered at exactly the size it appears on screen, and final renders get full-resolution pixels. A lighter, all-around version of the sky feeds the lighting and reflections on your objects.
+The air high above the ground makes this light. By day, the sunlight gives energy to the atoms of the upper air. At night, the atoms release this energy as light. Each type of atom glows in its own color and at its own height:
 
-### Resolution *(Scientific)*
+- Oxygen gives a green layer at approximately 95 km.
+- Sodium gives a yellow layer at approximately 92 km.
+- Oxygen gives a red layer at approximately 250 km.
 
-- **Atmosphere Resolution** — the resolution of the soft air haze only (`1x` to `0.25x`). Stars, planets, sun, moon and the ground always render at full resolution, so lower values are nearly free visually.
+From the ground, airglow is a weak glow that is brightest near the horizon. From orbit, it is a thin colored band above the edge of the planet. Airglow is not the aurora: it is there each night, at all places on the planet.
+
+![The Airglow section](img/documentation/airglow.png){ width="300" loading=lazy }
+
+- `Airglow Intensity` scales the light of all layers. The value 1 is the real brightness.
+- `Colors` selects the source of the colors. `Realistic` gives each layer the color of its wavelength. `Artistic` shows a `Color` for each layer.
+- `Green Glow`, `Yellow Glow` and `Red Glow` are the three layers. Each layer has its own `On | Off` switch.
+- `Wavelength (nm)` sets the color of a layer.
+- `Height (m)` is the height where the layer is brightest.
+- `Width (m)` is the thickness of the layer. A thin layer shows as a sharp arc at the edge of the planet.
+
+The Scientific layout shows the three layers as a list. It adds `Emission (VER)`, the brightness of one layer.
+
+Read more on Wikipedia: [airglow](https://en.wikipedia.org/wiki/Airglow).
+
+
+
+## Aurora
+
+The aurora is a ring of curtains of light around each magnetic pole. Look for it at night from a high latitude, or from orbit. The aurora also lights the ground, the clouds and the air below it. The switch at the top of the section sets the aurora on or off.
+
+![The Aurora section](img/documentation/aurora.png){ width="300" loading=lazy }
+
+### Light and Motion
+
+- `Aurora Intensity` scales the light of the aurora. The value 1 is the real brightness.
+- `Aurora Activity` is the geomagnetic activity as the Kp index. The value 0 is a quiet night with a faint, narrow ring. The value 9 is a great storm.
+- `Aurora Speed` sets how fast the aurora moves when the timeline plays. The value 1 is real time. The value 0 gives a still aurora.
+- `Aurora Light` sets how much the aurora lights the air, the clouds and the ground.
+
+### Placement
+
+- `Overhead` puts the ring in your sky at any place and any hour. This is the default. `Aurora Elevation` and `Aurora Rotation` set where it stands. The default values put it straight above you.
+- `On Planet` puts the ring where the real aurora is. You see it from Scandinavia or Alaska. From most other places it is below the horizon.
+
+### Curtain Shape
+
+- `Fold Length (km)` is the length of one fold of a curtain. A shorter length gives a busier aurora.
+- `Fold Swing (km)` is how far a fold moves a curtain to each side. The value 0 gives no folds.
+- `Curl Size (km)` is the size of the swirls that roll the curtains into curls.
+- `Curl Strength` sets how much the swirls move the curtains.
+
+### Height Range
+
+- `Bottom (km)` is the altitude of the lower edge of the aurora.
+- `Top (km)` is the altitude where the highest layer fades out.
+
+A change of `Bottom (km)` or `Top (km)` moves and scales all layers together.
+
+### Layers
+
+The aurora has three layers:
+
+- `Green Curtain` is the green light of oxygen. It is the body of the curtains.
+- `Red Top` is the red light of oxygen. It is high above the green light.
+- `Violet Border` is the light of nitrogen. It shows as a violet edge below a curtain.
+
+Each layer has its own `On | Off` switch and these controls:
+
+- `Color` is the color of the layer.
+- `Intensity` is the brightness of the layer against the green layer.
+- `Position (%)` is where the lower border of the layer is, between `Bottom (km)` and `Top (km)`.
+- `Fade (%)` is how far above its border the layer fades.
+
+Change the color, the position or the switch of a layer to make an aurora of your own.
+
+The Scientific layout shows the layers as a list and removes the word "Aurora" from the names of the controls. It adds `Base Altitude (km)` and `Scale Height (km)`, which set one layer in kilometres.
+
+Read more on Wikipedia: [aurora](https://en.wikipedia.org/wiki/Aurora), [Kp index](https://en.wikipedia.org/wiki/K-index).
+
+
+
+## Light Pollution
+
+Light pollution is the glow of cities in the night air. It lights the sky and the bottom of the clouds.
+
+![The Light Pollution section with Constant](img/documentation/light-pollution.png){ width="300" loading=lazy }
+
+- `Off` gives no light pollution.
+- `Constant` gives the same glow at all places.
+- `City Map` makes the glow follow the `Night Lights` map of the [Ground](#ground). Thus real cities glow where they are.
+- `Color` and `Intensity` set the tint and the strength of the glow.
+
+`City Map` needs the `Night Lights` of the Ground. When they are off, the section shows the `Turn On Ground Emission` button.
+
+In the Scientific layout the choices are a list. `Night Lights Map` and `Night Map (Hemisphere)` are two versions of `City Map`. `Night Map (Hemisphere)` gives the sharpest glow from the ground. `Gain` is the same value as `Intensity`.
+
+Read more on Wikipedia: [light pollution](https://en.wikipedia.org/wiki/Light_pollution), [skyglow](https://en.wikipedia.org/wiki/Skyglow).
+
+
+
+## Observer
+
+This section sets where you are and how the sun, the moon and the planets get their places. `Manual | Earth` at the top of the section selects one of two modes.
+
+### Manual { #artistic-mode }
+
+In `Manual` you place the sun, the moon and the planets yourself. Use this mode when the picture is more important than the calendar.
+
+![The Observer section in the Artistic layout](img/documentation/observer-manual.png){ width="300" style="vertical-align: top;" loading=lazy } ![The Observer section in the Scientific layout](img/documentation/observer-scientific.png){ width="300" style="vertical-align: top;" loading=lazy }
+
+*Left: the Artistic layout. Right: the Scientific layout.*
+
+- `Altitude` is the height of the observer above the sea. The `m` field and the `km` field are the same value. From a high altitude you see the sky become dark and the horizon become a curve.
+- `World Scale` sets the size of the world in the scene. At `1:1,000` one Blender unit is one kilometre of the real world. Your own objects and lights do not change.
+- `Scale Altitude` makes a change of `World Scale` change the `Altitude` too. Thus the scene keeps its height above the ground in Blender units: 2 m at `1:1` becomes 2 km at `1:1,000`. It is on by default.
+- `North Offset` turns the full world around the vertical. This includes the sun, the moon, the stars, the cloud map and the ground. Use it when your model has its own direction for north.
+
+### Earth { #earth-mode }
+
+In `Earth` you give a real place, a date and a time. The add-on then calculates where the sun, the moon, the planets and the stars are.
+
+![The Observer section with Earth and Advanced](img/documentation/observer-earth.png){ width="300" loading=lazy }
+
+- The city button shows the name of the place. Click it to search the list of cities.
+- The button next to it finds your location from your internet address. This needs an internet connection.
+- `Time (hours)` is the time of the day. `D`, `M` and `Y` are the date.
+- The clock button sets the current date and time.
+- `Latitude` and `Longitude` *(Advanced)* set the place directly.
+- The text field below them *(Advanced)* accepts coordinates that you copy from an online map.
+- `UTC Offset` and `Daylight Saving` *(Advanced)* correct the time zone.
+- `Altitude`, `World Scale`, `Scale Altitude` and `North Offset` are the same as in `Manual`.
+- `Copy to Manual` keeps the current sky and changes the mode to `Manual`. The sun, the moon and the planets stay where they are, and you place them yourself from then on.
+
+In the Artistic layout, `Simple | Advanced` below `Manual | Earth` shows or hides the *(Advanced)* controls.
+
+The Scientific layout has a `Position` group. The group shows `Latitude`, `Longitude` and the coordinates field in the two modes. `Altitude (km)` and `Altitude (m)` are two rows there. In `Earth` it also shows the date, the local time, the UTC time, and the times of sunrise and sunset.
+
+
+
+## Ground
+
+The ground is the surface of the planet. The add-on renders it. `Off | Simple | Advanced` at the top of the section sets the ground on or off. With the ground off, the world has no bottom.
+
+![The Ground section in the Artistic layout](img/documentation/ground.png){ width="300" style="vertical-align: top;" loading=lazy } ![The Ground section in the Scientific layout](img/documentation/ground-scientific.png){ width="300" style="vertical-align: top;" loading=lazy }
+
+*Left: the Artistic layout. Right: the Scientific layout.*
+
+!!! note "Physical brightness"
+    The brightness of the ground is physical. Thus the ground is darker than a plain texture. To make it brighter, increase the exposure or the `Strength` of the image.
+
+- `Ground Rotation` turns the maps of the ground below the observer. The sky and the clouds do not turn.
+- `Base Color` is one color for the full ground.
+- `Roughness` sets how sharp the ground reflects the sun and the sky. The value 0 is a mirror. A high value gives a wide, soft shine.
+
+### Ground with Advanced
+
+- `Base Color` has the choices `Color`, `Image` and `Tiles`. `Image` is a color map of the full planet. `Tiles` reads a color map from a folder of tiles on your disk.
+- `Strength` scales the image to a correct surface brightness. A satellite image is brighter than real ground, and a value near 0.5 is correct for it.
+- `Roughness` has an `Image` button. It adds a slot for a roughness map.
+- `Emission` is light that the full ground gives off by day and by night. It has a `Color`, a `Strength` and an `Image` button for a map.
+- `Night Lights` are the lights of cities. They come on at dusk. The group has a slot for the map, a `Color` and a `Strength`. With a height map, the night lights do not show where the map has water.
+- `Day / Night Fade` is the height of the sun at which the night lights start to show.
+- `Day / Night Width` is how much lower the sun must go until the night lights are fully on.
+- `Detail` breaks the light of the night map into streets and single lamps. The total light stays the same.
+- `Displacement` is the height of the terrain. The choices are `None`, `Image` and `Tiles`. With a height map, mountains catch the light.
+
+Earth maps come with the add-on. When you select `Image` or set `Night Lights` on, the slot gets one of these maps:
+
+- the Blue Marble of NASA for the color
+- the city lights of NASA for the night lights
+- the terrain of NOAA for the height
+
+You can use your own maps. The add-on does not replace an image that is already in a slot.
+
+An image slot works as the image slots of Blender do. The download button next to a slot gets more maps from NASA: other months, higher resolutions, and older terrain data. A download needs the online access of Blender. A map that is already on your disk does not download again.
+
+### Ground in the Scientific layout
+
+In the Scientific layout the section has an `On | Off` switch, and all controls above show. The groups are `Planet`, `Ground`, `Emission`, `Night Lights`, `Height`, `Surface`, `Surface Grid`, `Water` and `Reflections`.
+
+- `Ground`, `Emission`, `Night Lights`, `Surface Grid` and `Water` each have an `On | Off` switch. With `Ground` off and `Water` on, the planet is an ocean with no bottom.
+- `Rotation` in the `Ground` group is the same value as `Ground Rotation`.
+- `Base Color` is a list with the choices `Color`, `Image` and `Tiles`. `Brightness` is the name of `Strength`.
+- `Height` is the name of `Displacement`. Its choices are `Flat`, `Image` and `Tiles`. `Flat` is the same as `None`: a smooth planet with the ground at 0 m.
+- `Roughness` and the `Roughness Map` slot are in the `Surface` group.
+
+The Scientific layout adds these controls:
+
+- `Size` in the `Planet` group scales the Earth itself when the Observer is set to `Manual`. The value 1 is the real Earth.
+- `Bounce Tint` *(with an image)* is the color of the light that the ground sends back into the sky and onto the clouds.
+- `Specular` in the `Surface` group adds the shine of wet ground, ice or salt.
+- `Terrain Range (m)` is the height of the terrain at the brightest value of the height map.
+- `Zero Level (m)` is where sea level is in the height map. The NASA and NOAA maps fill in these two values.
+- `Height Normals` makes the terrain show in the light. `Bicubic Sampling` makes a coarse map smooth.
+- `Color Space` of a height map must stay on `Non-Color`.
+
+### Surface Grid *(Scientific)*
+
+The surface grid is a reference grid on the ground. It shows scale and position.
+
+- `Type` selects the grid. `Local (metric)` has cells in metres around the scene. `Cube-Sphere` is for views from orbit. `Latitude / Longitude` is a true map grid in degrees.
+- `Draw` selects how the grid meets the surface. `On Ground` goes below the water. `Over Everything` is on land and on water. `Chart Only` replaces the surface with a clean chart.
+- `Cell` is the size of one cell, in metres or in degrees.
+- `Ink` sets how strong the lines are.
+- `Major`, `Major 2` and `Major 3` add up to three levels of stronger lines.
+- `Geo-Anchored` locks the grid to the planet and not to the scene.
+
+### Water *(Scientific)*
+
+- `Level (m)` is where the water stands. With a height map, the sea is where the land is below this level. Increase the level to flood the coasts.
+- `Base Color` is the color of deep water.
+- `Roughness` is the roughness of the water surface. It spreads or tightens the reflection of the sun. The `Roughness Map` slot below it holds a roughness map.
+- `Extinction (1/m)` sets how fast the light fades with depth, for red, green and blue. The default values are real. Increase all three for dirty water.
+- `Shore Softness` is the width of the coast in pixels. The value 1 gives a sharp coast. A higher value gives a softer coast.
+
+Without a height map, a `Level (m)` above the ground covers the full planet with water.
 
 ### Reflections *(Scientific)*
 
-- **Reflection Probe / Probe Resolution** — the all-around sky that lights your objects and appears in their reflections, and how sharp it is.
-- **Reflect Clouds** — whether clouds are part of it. Off is much cheaper; reflections and world lighting then ignore the clouds.
-- **Simplified / Fast / LUT Lighting Sky** — three shortcuts that make that lighting sky cheaper without changing how bright it is. Final renders always use full lighting quality.
-- **Probe Update** — refresh the lighting on every change, or once after changes settle.
-- **Live Reflections** — automatically refresh reflections as the clouds move, at the chosen `Interval (s)`. The refresh button next to it updates reflections once, on demand.
+- `Atmosphere Reflection` gives more accurate reflections of the sky on water and on shiny ground. It costs one more render step.
 
-### Visible Sky *(Scientific)*
+Read more on Wikipedia: [albedo](https://en.wikipedia.org/wiki/Albedo), [heightmap](https://en.wikipedia.org/wiki/Heightmap).
 
-- **Viewport TAA Samples** — on a still view the sky refines over this many rounds, then rests. Higher is smoother but takes longer to settle.
-- **Render Samples (F12)** — the same for final renders and animation frames.
-- **Cloud Jitter / Atmosphere Jitter** — a little per-pixel noise that the samples above average away; off gives noise-free single frames at the cost of visible banding.
-- **Atmosphere Cloud Shadows** — clouds shadow the air: sun shafts through gaps. Off lights the air as if the sky were clear.
-- **LUT Atmosphere** — the fast, precomputed sky (on by default). Off switches to the slower reference method, for comparison.
-- **Interleaved Clouds** — spreads the cloud work over several frames while you move; still views sharpen to full detail. Viewport only.
-- **Base Step / Step Growth / Max Step / Light Distance / Light Samples / Brightness** — the cloud ray-march budget. The Clouds quality preset sets these.
-- **Cloud Shadow Volume**, **Ground Shadows**, **Shadows Only** — how cloud shadows are computed (a fast shared volume, or a slower full-density reference for the ground), and an option to keep the shadows while skipping the clouds themselves.
 
-### Atmosphere *(Scientific)*
 
-- **Steps / MS Steps** — how finely the air is sampled along each ray, and the same for multiple scattering. More steps, smoother sky, slower updates.
-- **3D Object Shadows** — your scene's objects cast shadows into the atmosphere, onto the add-on's ground and, with `Object Shadows on Clouds`, onto the clouds. Choose all meshes or a specific collection.
-- **Scene Lights** — Blender Point and Spot lights light the add-on's ground and the air (lamp glow in the haze, spot cones in fog), and the clouds with `Light Clouds`. All lights or a specific collection; `Light Samples` smooths the glow.
+## Objects
 
-### Clouds *(Scientific)*
+### Blend into Atmosphere { #blend-objects-into-atmosphere }
 
-- **Density Model** — *KSA (Baked Weather)* is the fast default; *Procedural (PA2)* evaluates the full weather stack, with wind, detail noise and turbulence.
-- **Sharp Ground Shadows** — crisper cloud shadows on the ground.
-- **Cloud Shadows on Objects** — clouds darken your 3D scene as they pass in front of the sun, within the range next to the toggle.
-- **Step Sprint** — a speed-up that skips ahead through thick, opaque clouds.
-- **2D Far Clouds** — fades very distant clouds into a flat layer, for views from orbit.
-- **Spherical Chart / Coverage SDF Skip** — how the weather pattern is wrapped around the planet, and skipping empty sky faster.
-- **Step Counts** — `March Step Cap`, `SDF Skip Margin`, `Min Density`, `Min Transmit`: the limits and early-outs of the cloud march. Raising the minimums speeds things up and can slightly thin the wispiest cloud edges.
-- **Atmosphere Occlusion** — `Godrays`, `Ground Ambient AO`, `MS Sun Occlusion`, `Cloud Bounce` and `Underside Light on Ground`: the individual light interactions between clouds, air and ground. Sun shafts through gaps, clouds darkening the sky light on the ground, clouds dimming the sky glow, and sunlit clouds brightening the land below them.
+`Blend into Atmosphere` blends your 3D objects into the air. Objects that are far away get the same haze and light as the sky around them. This mode is experimental.
+
+![The Objects section](img/documentation/objects.png){ width="300" loading=lazy }
+
+- `Which Objects` selects the objects. `All` blends all objects. `Selected` blends only the objects that you add.
+- `Add Selected` and `Remove Selected` *(`Selected`)* add the selected objects to the blend or remove them from it.
+
+While this mode is on, the add-on does the tonemapping. The `Tonemap` list in [Exposure & Color](#exposure) replaces the Color Management of Blender.
+
+In the Scientific layout the switch is the `Blend Objects into Atmosphere` checkbox. The choices of `Objects` are `Auto` and `Manual`.
 
 
 
 ## Flight Path
 
-*(Scientific.)* Draws a spacecraft trajectory in the scene and moves an empty along it, driven by the add-on's date and time. `Bundled` loads one of the included paths (Artemis II, the full Cassini mission, Cassini's Earth flyby), or point `OEM File` at your own trajectory file in the standard CCSDS OEM format.
+This section draws the path of a spacecraft in the scene. An empty moves along the path. The date and the time of the add-on set its position. The switch at the top of the section sets the flight path on or off.
+
+![The Flight Path section](img/documentation/flight-path.png){ width="300" loading=lazy }
+
+- The first list loads a path that comes with the add-on. The paths are Artemis II, Cassini, the Earth flyby of Cassini, the ISS and Apollo 17.
+- The file field holds your own path. The add-on reads CCSDS OEM files and files of two-line element sets (`.tle`).
+- `Along Path` moves the date and the time of the scene from the start of the path to its end.
+
+In the Scientific layout the controls are `Enable Flight Path`, `Bundled`, `OEM File` and `Along path`.
+
+Read more on Wikipedia: [two-line element set](https://en.wikipedia.org/wiki/Two-line_element_set).
 
 
 
 ## Overlay
 
-Viewport helpers, drawn on top of the 3D view (never in renders):
+The overlay shows helpers on top of the 3D Viewport. A render does not show them.
 
-- **Handle size** — the size of the draggable sun/moon handles in Artistic mode.
-- **Motion paths** — the sun's and moon's paths across the sky for the current day.
-- **Sun analemma** — the figure-eight the sun traces at the same clock time over a year.
-- **Outlines** — the rings around the sun and moon handles. Turn off for clean screenshots; the handles stay draggable.
-- **Sky labels** — name labels on sky objects.
-- **Compass** — cardinal directions on the horizon.
-- **Constellations** — constellation lines, with an `Opacity` slider.
+![The Overlay section](img/documentation/overlay.png){ width="300" loading=lazy }
+
+- `Compass` shows north, east, south and west on the horizon.
+- `Labels` shows the names of the sky objects.
+- `Outlines` shows the outlines of the sun, the moon and the planets. Set it off for a clean screenshot. You can still drag the handles.
+- `Constellations` shows the lines of the constellations.
+- `Motion Paths` *(Observer `Earth`)* shows the paths of the sun and the moon across the sky for the current day.
+- `Analemma` *(Observer `Earth`)* shows the figure that the sun makes at the same clock time during a year.
+- `Handle Size (px)` is the size of the handles of the sun and the moon.
+
+The Scientific layout shows these switches as checkboxes. `Sky labels` is the name of `Labels`, and `Sun analemma` is the name of `Analemma`.
+
+Read more on Wikipedia: [analemma](https://en.wikipedia.org/wiki/Analemma), [constellation](https://en.wikipedia.org/wiki/Constellation).
+
+
+
+## Exposure & Color { #exposure }
+
+This section sets how bright the picture is and how the add-on develops it.
+
+![The Exposure & Color section in the Artistic layout](img/documentation/exposure.png){ width="300" style="vertical-align: top;" loading=lazy } ![The Exposure & Color section in the Scientific layout](img/documentation/exposure-scientific.png){ width="300" style="vertical-align: top;" loading=lazy }
+
+*Left: the Artistic layout. Right: the Scientific layout.*
+
+### Exposure
+
+- `Manual | Auto` selects the exposure mode. In `Auto` the add-on measures the scene as a camera does, and `Exposure` shows the measured value.
+- `Exposure` makes the picture brighter or darker, in stops. In daylight it shows the same number as the `Exposure` of the Color Management of Blender. A change of one changes the other.
+- `Compensation` *(`Auto`)* makes the measured exposure brighter or darker.
+- `Day / Night Contrast` sets how far apart the add-on shows day and night. With the value 1, a daylight exposure gives a black night. A lower value makes the twilight and the night brighter. A new atmosphere has the value 0.1. The `Auto` mode does not use this value.
+
+`Day / Night Contrast` works as an auto exposure does. The picture becomes brighter when the light of the sun and the moon decreases. The sky itself does not change. Thus the lights of your scene become brighter against the sky at night, as they do for a camera.
+
+The `Physical Camera` mode is in the Scientific layout. When a scene uses it, the Artistic layout shows the `Open in Scientific` button.
+
+### White Balance { #white-balance-k }
+
+- `Manual` shows a list of color temperatures, from `2000 K (Candlelight)` to `12000 K (Blue Shade)`. Select the entry that agrees with the light in your scene, and that light becomes neutral.
+- `6500 K (Neutral / Off)` is the default. It makes no change and keeps the white balance of your scene.
+- `Auto` takes the white point from the light of the sun, the sky and the moon on the scene. It follows the sun.
+
+### Color Management
+
+`View Transform` and `Look` are the settings of Blender itself. The panel shows them for convenience. While [Blend into Atmosphere](#blend-objects-into-atmosphere) is on, a `Tonemap` list replaces them.
+
+### Exposure & Color in the Scientific layout
+
+- `Mode` has the choices `Exposure`, `Physical Camera` and `Auto`. `Exposure` is the `Manual` mode of the Artistic layout.
+- `Exposure (EV)` is the same value as `Exposure`.
+- `Physical Camera` sets the exposure as a real camera does, with `Aperture`, `Shutter (s)`, `ISO` and `Bias (EV)`.
+- `Meter` *(`Auto`)* selects what the add-on measures. `Sky` measures the atmosphere that the camera sees. `Viewport` measures what the Rendered viewport shows, with your objects and lights. `Incident` measures the light that falls on the scene.
+- `Adaptation` *(`Auto`)* sets how much of a dark scene `Auto` makes brighter. With the value 1, midnight renders as bright as noon.
+- `Adaptation Speed (s)` and `Full Above (EV100)` *(`Auto`)* set how fast and from which brightness `Auto` adapts.
+- `Range` places the brightness range that the add-on stores. It does not change how bright the picture is.
+- `Auto` next to `Range` places the range from the brightest object in the render. Keep it on. With the range at the day end, a night sky is too faint to store.
+- `Sun-Safe Placement` keeps room for the reflections of the sun on your objects while the sun is up.
+- The readout shows the exposure as an `EV100` value with a short description. It also shows the offset of the brightness range in stops.
+- `White Balance` is one list. It has `Auto` and the color temperatures.
+
+Read more on Wikipedia: [exposure value](https://en.wikipedia.org/wiki/Exposure_value), [color temperature](https://en.wikipedia.org/wiki/Color_temperature), [f-number](https://en.wikipedia.org/wiki/F-number), [shutter speed](https://en.wikipedia.org/wiki/Shutter_speed), [film speed (ISO)](https://en.wikipedia.org/wiki/Film_speed).
+
+
+
+## Quality
+
+*(Scientific.)* This section sets the balance between quality and speed. The settings are in groups.
+
+![The Quality section of the Scientific layout](img/documentation/quality.png){ width="300" loading=lazy }
+
+The add-on renders the sky that the camera sees at the size that it has on the screen. A lighter version of the full sky lights your objects and shows in their reflections. This page calls it the lighting sky.
+
+!!! tip "Use EEVEE for a scene that has only the sky"
+    The add-on draws the sky itself in EEVEE and in Cycles. If your scene has no 3D objects and you do not need path tracing, we recommend EEVEE. EEVEE renders the sky faster than Cycles. A panoramic camera is the exception, because only Cycles has panoramic cameras.
+
+### Sky
+
+- `Rectangle Renderer` renders the sky that the camera sees at the full resolution of the screen. It is on by default.
+- `Resolution` *(`Rectangle Renderer` on)* is the resolution of the soft haze of the air, from `1x` to `0.25x`. The stars, the sun, the moon and the ground always render at full resolution.
+- `Sky Texture` *(`Rectangle Renderer` off)* is the resolution of the panorama image of the sky, from `512 × 256` to `8192 × 4096`.
+
+With `Rectangle Renderer` off, the sky is one panorama image. The panorama shows the air and the clouds. It does not show the sun disc, the moon, the stars, the planets and the ground.
+
+### Samples
+
+- `Viewport` is the number of samples that the sky of the viewport adds together, from `Off` to `128x`. More samples give a smoother picture and take longer.
+- `Render` is the same for final renders and for animation frames.
+
+The counter at the top left of the viewport shows the samples, for example `Sample 16/16`.
+
+### Atmosphere
+
+- `Jitter` gives the samples of the air random positions. On gives a small noise that the samples remove. Off gives no noise, but bands can show.
+- `Reprojection Warp` moves the picture of the air with the camera between updates. It can smear in a fast camera move. It is off by default.
+
+### Clouds
+
+The settings of this group apply only when the [Clouds](#clouds) are on.
+
+- `Base Step (m)` is the step size of the cloud render at the camera. A larger step is faster and shows less detail.
+- `Step Growth` increases the step size with the distance. A larger value is faster and shows less detail far away.
+- `Max Step (m)` is the maximum step size.
+- `Light Samples` is the number of samples toward the sun for the shadows in the clouds. More samples give smoother shadows.
+- `Min Density` is the density below which the add-on reads a cloud sample as empty. A higher value is faster.
+- `Jitter` gives the samples of the clouds random positions. On gives a small noise that the samples remove. Off gives no noise, but bands can show.
+- `Progressive Update` calculates one cloud pixel in nine on each update of the viewport. It is faster, but the clouds are soft for a moment after a change. It applies to the viewport only.
+- `History Rule` selects when `Progressive Update` keeps old cloud pixels. It is a test setting.
+- `2D Far Clouds` draws the clouds that are far from the camera as flat layers. It is faster in a view from orbit.
+
+### Cloud Shadows
+
+The settings of this group apply only when the [Clouds](#clouds) are on.
+
+- `Shadow Volume` gives smoother cloud shadows and sun shafts from a shadow volume around the camera.
+- `Shadows in Atmosphere` lets the clouds shade the air. This gives sun shafts through the gaps.
+- `Godrays` scales how much the clouds shade the air. The value 1 is the real value. The value 0 gives no sun shafts.
+- `Shadows on Ground` selects the quality of the cloud shadows on the ground. `Full Density (Reference)` is the best and the slowest. `Fast (Shadow Volume)` is the fastest and gives softer shadows.
+- `Shadows on Objects` lets the clouds cast sun shadows on the objects of your scene. It is off by default.
+- `Range` *(`Shadows on Objects`)* is the radius of these shadows around the camera. A larger radius shows less detail.
+- `Contrast` *(`Shadows on Objects`)* makes these shadows harder. The value 0 is the real value.
+- `Shadows Only` hides the clouds and keeps their shadows and their sun shafts. It is faster.
+
+### Object Shadows
+
+The meshes of your scene can cast sun shadows on the ground of the add-on, on the sun shafts and on the clouds. The `On | Off` switch of the group sets these shadows on or off.
+
+- `Objects` selects the meshes that cast the shadows.
+- `Collection` is the default. Only the meshes of the collection that you select cast shadows. With no collection selected, there are no object shadows.
+- `All Objects` uses all visible meshes. It is slow in a scene with thousands of meshes.
+- `Exclude` uses all visible meshes, but not the meshes of the collection that you select.
+- `Shadows on Clouds` lets the same meshes cast shadows on the clouds.
+
+### Scene Lights
+
+The Point lights and the Spot lights of Blender can light the ground of the add-on and the air. These lights cast no shadows there. The `On | Off` switch of the group sets this on or off.
+
+- `Lights` selects the lights: `All Lights`, or the lights of one `Collection`.
+- `Samples` makes the glow of the lights in the haze smoother. More samples are slower.
+- `Light on Clouds` lets the lights light the clouds too.
+
+### Reflections
+
+This group sets the lighting sky. The `On | Off` switch of the group sets its updates on or off. With the switch off, the reflections and the light on your objects stay as they are.
+
+- `Resolution` is the resolution of the lighting sky.
+- `Reflect Clouds` puts the clouds in the lighting sky. Off is faster, and the reflections then have no clouds.
+- `Update` selects when the lighting sky follows a change of the sky. `After Change` updates approximately one time each second during a change, and one time at the end. It is the default. `Immediate` updates at each change, and the viewport is slower during the change.
+
+### Profiler
+
+`Profiler` is an `On | Off` switch. When it is on, a table shows the time of each step of a sky update. The table shows a new measurement each two seconds.
