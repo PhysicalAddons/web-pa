@@ -22,6 +22,8 @@
 
 **And something shiny.** Auroras that light the clouds and the ground below them. City lights that break up into streets and single lamps. Your own planet from your own maps. A full world that you can scale down to fit your scene.
 
+![City lights as single lamps below clouds at night](img/release-notes/4.0.0-beta-city-lights.webp)
+
 `new:`{: .label-new }
 
 - **Artistic and Scientific layouts.** Artistic is the default. It shows colors, intensities, sizes and positions, with names that agree with the Sky Texture of Blender. Scientific shows all controls and the physical models. The two layouts change the same scene, and the picture stays the same when you change the layout.
