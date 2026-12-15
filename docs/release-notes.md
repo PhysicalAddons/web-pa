@@ -6,7 +6,7 @@
 
 **The biggest update to Physical Atmosphere² so far.** We love getting lost in the physics of how light travels through an atmosphere, but we don't think you should have to do the same just to make a beautiful sky. This update is largely about bringing these two worlds together – making the atmosphere more physically accurate, while making it considerably easier and more enjoyable to work with.
 
-![City lights below clouds at night](img/release-notes/4.0.0-beta-artists.webp)
+![An aurora above a layer of clouds](img/release-notes/4.0.0-beta-speed.webp)
 
 **Made for artists.** One of the things we wanted to rethink was how artists interact with a physically based atmosphere. Together with other artists, we rebuilt the interface from the ground up. The new Artistic layout lets you think in terms of colors, intensities, sizes and positions rather than physical coefficients. For those of you who enjoy digging into the physics as much as we do, the Scientific layout is just one click away. The nice thing is that both layouts drive the exact same atmosphere.
 
@@ -14,7 +14,7 @@
 
 **A whole new approach to clouds.** Clouds have been a particularly big part of this update. We wanted to make something that is easy to art-direct without losing the complexity and variety of real clouds. Each cloud layer can now be controlled with just three sliders – how much, what kind and how varied. We also developed a new cloud shading model that better captures how light travels through clouds, giving them a much more natural sense of depth and brightness. And for those who like to get their hands dirty, there is now a dedicated Cloud Editor where you can build and shape your own cloud types.
 
-![An aurora above a layer of clouds](img/release-notes/4.0.0-beta-speed.webp)
+![City lights below clouds at night](img/release-notes/4.0.0-beta-artists.webp)
 
 **Making things faster.** A considerable amount of work went into things you won't necessarily see. We rewrote the core of the renderer to make it faster, more responsive and less demanding on graphics memory. Ideally, you shouldn't have to think about the add-on much at all while working on your scene.
 
