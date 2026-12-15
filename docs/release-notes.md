@@ -1,10 +1,10 @@
 ### 4.0.0-beta <small>- released 15.12.2026</small>
 
-**The biggest update of Physical Atmosphere² so far.** We rebuilt it around one idea: a sky that looks real, is easy to direct, and stays out of your way.
-
 <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; margin: 1em 0;">
 <iframe src="https://www.youtube-nocookie.com/embed/QpUN7Xx8w7g" title="Physical Atmosphere² 4.0.0-beta" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0;" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe>
 </div>
+
+**The biggest update of Physical Atmosphere² so far.** We rebuilt it around one idea: a sky that looks real, is easy to direct, and stays out of your way.
 
 ![City lights below clouds at night](img/release-notes/4.0.0-beta-artists.webp)
 
