@@ -1,6 +1,6 @@
 ### 4.0.0-beta <small>- released 15.12.2026</small>
 
-This version has a new panel, new clouds and an aurora. The panel has two layouts: Artistic and Scientific. A scene from 3.0 opens in this version, but its clouds look different (see the note). Requires **Blender 5.2 or newer** and the **Vulkan** backend on Windows and Linux.
+This is a large update. Its focus is performance, ease of use and clouds. We also added some eye candy: auroras, and city lights that show as single points of light. A scene from 3.0 opens in this version, but its clouds look different (see the note). Requires **Blender 5.2 or newer** and the **Vulkan** backend on Windows and Linux.
 
 !!! note "Your clouds will look different"
     The clouds are a new system with two layers and eight cloud types. A scene that you made with 3.0 opens with the new clouds, and you must set them again. The download of live weather, the fog and the rain are not in this version.
@@ -18,6 +18,7 @@ This version has a new panel, new clouds and an aurora. The panel has two layout
 - **Your own colors for the sky.** Sun, Air, Aerosols, Ozone and Airglow each have a **Realistic | Artistic** switch. Artistic shows a color and an intensity for you to set. A red air color gives a sky as on Mars.
 - **World Scale.** The Observer section can make the world smaller in the scene, from 1:1 to 1:1,000,000. At 1:1,000 one Blender unit is one kilometre. The light and the look stay real, and a camera in orbit stays steady. **Scale Altitude** keeps the height of your scene above the ground when the scale changes.
 - **More controls for the ground.** The ground has a **Roughness**, an **Emission** for light such as lava, and slots for a roughness map. Land reflects the light as real ground does.
+- **City lights as points.** **Detail** in the Night Lights of the ground breaks the light of the night map into streets and single lamps. The total light stays the same.
 - **More controls for the Moon.** **Moon Color** tints the Moon and its light. The Moon lights the clouds at night, and **Moon Cloud Shadows** lets the clouds shade each other from the Moon.
 - **Flight paths of the ISS and of Apollo 17.** The Flight Path section also reads files of two-line element sets (`.tle`).
 - **Reset for each section.** The `Reset` button at the end of a section puts its values back. It does not change an `On | Off` switch. Backspace above a field puts one value back to its default.
