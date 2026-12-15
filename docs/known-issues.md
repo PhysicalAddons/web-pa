@@ -18,11 +18,6 @@ Volumetric clouds continue to be the heaviest part of the add-on, also for a fas
 In the Scientific layout, `Objects` in the `Object Shadows` group of [Quality](documentation.md#quality) starts at `Collection`. With no collection selected, your objects cast no shadows on the ground, the sun shafts and the clouds. Select a collection, or select `All Objects`.
 
 
-**Object Shadows are not available on macOS (Metal)**
-
-The Metal backend of Blender does not fully support a GPU function that the object shadows need. The add-on finds this and keeps the object shadows off on Metal. All other functions work. When Blender corrects this, the object shadows come back without an update of the add-on.
-
-
 **Blend into Atmosphere is experimental**
 
 `Blend into Atmosphere` in the Objects section can give incorrect results in some scenes.

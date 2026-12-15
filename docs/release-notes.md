@@ -67,7 +67,6 @@ A scene from 3.0 opens in this version, but its clouds look different (see the n
 - **The first time that you set Clouds on, Blender stops for approximately 40 seconds.** This occurs one time after you install or update the add-on, or after you update the graphics driver. Subsequent switches take approximately 2 seconds.
 - **Clouds are slow in the viewport.** While you move the camera, the clouds are soft. The picture becomes sharp when the camera stops.
 - **Blend into Atmosphere is experimental.**
-- **Object Shadows are not available on macOS (Metal).**
 
 
 ### 3.0.11-beta <small>- released 02.12.2026</small>

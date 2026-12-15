@@ -654,8 +654,6 @@ The meshes of your scene can cast sun shadows on the ground of the add-on, on th
 - `Exclude` uses all visible meshes, but not the meshes of the collection that you select.
 - `Shadows on Clouds` lets the same meshes cast shadows on the clouds.
 
-Object shadows are not available on macOS. See [Known Issues](known-issues.md).
-
 ### Scene Lights
 
 The Point lights and the Spot lights of Blender can light the ground of the add-on and the air. These lights cast no shadows there. The `On | Off` switch of the group sets this on or off.
