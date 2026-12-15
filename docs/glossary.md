@@ -24,9 +24,9 @@ The molecules of the air scatter the sunlight. They scatter blue light much more
 
 ![The sky with Rayleigh off](img/glossary/rayleigh-off.jpg){ width="340" loading=lazy } ![The sky with Rayleigh on](img/glossary/rayleigh-on.jpg){ width="340" loading=lazy }
 
-*Left: `Rayleigh` off. Right: `Rayleigh` on. The sun is 20° high, outside the left edge.*
+*Left: the air set to `Off`. Right: the air set to `Realistic`. The sun is 20° high, outside the left edge.*
 
-The control is in the Scientific layout of [Atmosphere](documentation.md#atmosphere-in-the-scientific-layout). Read more on Wikipedia: [Rayleigh scattering](https://en.wikipedia.org/wiki/Rayleigh_scattering).
+The control is the `Air` group of [Atmosphere](documentation.md#atmosphere). In the Scientific layout its name is `Rayleigh`. Read more on Wikipedia: [Rayleigh scattering](https://en.wikipedia.org/wiki/Rayleigh_scattering).
 
 
 
@@ -36,9 +36,9 @@ Aerosols are small particles in the air: dust, smoke, salt and water drops. They
 
 ![A sunset with little haze](img/glossary/aerosol-low.jpg){ width="340" loading=lazy } ![A sunset with much haze](img/glossary/aerosol-high.jpg){ width="340" loading=lazy }
 
-*Left: `Turbidity` 0.05. Right: `Turbidity` 2. The sun is 8° high.*
+*Left: a `Density` of 0.05. Right: a `Density` of 2. The sun is 8° high.*
 
-The controls are `Haze` in [Atmosphere](documentation.md#atmosphere) and `Turbidity` in the Scientific layout. Read more on Wikipedia: [aerosol](https://en.wikipedia.org/wiki/Aerosol).
+The control is `Density` in the `Aerosols` group of [Atmosphere](documentation.md#atmosphere). In the Scientific layout its name is `Turbidity`. Read more on Wikipedia: [aerosol](https://en.wikipedia.org/wiki/Aerosol).
 
 
 
@@ -74,7 +74,7 @@ The air becomes thinner with height. The scale height tells how fast: at this he
 
 *Left: `Scale Height (km)` 4. Right: `Scale Height (km)` 16. The camera is 120 km above the ground.*
 
-The control shows in [Atmosphere](documentation.md#atmosphere) when the air is set to an artistic color. Read more on Wikipedia: [scale height](https://en.wikipedia.org/wiki/Scale_height).
+The control shows in [Atmosphere](documentation.md#atmosphere) when the air is set to `Artistic`. Read more on Wikipedia: [scale height](https://en.wikipedia.org/wiki/Scale_height).
 
 
 

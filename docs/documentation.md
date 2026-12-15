@@ -1,7 +1,7 @@
 !!! tip ""
     Is this your first time here? The [Getting Started](getting-started.md) page shows how to install the add-on and how to add an atmosphere.
 
-This page follows the panel from the top to the bottom. The [Glossary](glossary.md) page explains the technical terms with pictures. It describes version **4.0.0-beta**.
+This page follows the panel from the top to the bottom. It describes version **4.0.0-beta**. The [Glossary](glossary.md) page explains the technical terms with pictures.
 
 * [The panel](#the-panel)
 * [Sun](#sun)
