@@ -8,19 +8,9 @@ title: Known Issues
 The add-on needs the **Vulkan** backend on Windows and Linux. On OpenGL the panel shows a warning. Go to `Preferences > System > Display Graphics > Backend`, select Vulkan and start Blender again. On macOS the add-on uses Metal.
 
 
-**Blender stops for approximately 40 seconds the first time that you set Clouds on**
+**Clouds are the heaviest part of the add-on**
 
-Blender and the graphics driver build the shader programs of the clouds at that time. This occurs one time after you install or update the add-on, or after you update the graphics driver. Subsequent switches take approximately 2 seconds.
-
-
-**Clouds are slow in the viewport**
-
-Volumetric clouds are the heaviest part of the add-on. While you move the camera, the clouds are soft. The picture becomes sharp when the camera stops. For the settings that make the clouds faster, see [Quality](documentation.md#quality).
-
-
-**The clouds of a scene from 3.0 look different**
-
-Version 4.0 has a new cloud system. A scene that you made with 3.0 opens with the new clouds, and you must set them again. The download of live weather, the fog and the rain are not in this version.
+Volumetric clouds continue to be the heaviest part of the add-on, also for a fast GPU. We continue to make them faster.
 
 
 **Object Shadows show nothing until you select a collection**
