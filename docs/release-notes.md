@@ -10,6 +10,10 @@ And because no update is complete without something shiny: we now have auroras a
 
 A scene from 3.0 opens in this version, but its clouds look different (see the note). Requires **Blender 5.2 or newer** and the **Vulkan** backend on Windows and Linux.
 
+<div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; margin: 1em 0;">
+<iframe src="https://www.youtube-nocookie.com/embed/QpUN7Xx8w7g" title="Physical Atmosphere² 4.0.0-beta" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0;" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe>
+</div>
+
 !!! note "Your clouds will look different"
     The clouds are a new system with two layers and eight cloud types. A scene that you made with 3.0 opens with the new clouds, and you must set them again. The download of live weather, the fog and the rain are not in this version.
 
