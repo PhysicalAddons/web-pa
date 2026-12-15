@@ -1,24 +1,18 @@
 ### 4.0.0-beta <small>- released 15.12.2026</small>
 
-This is a big one. The focus this time: performance, ease of use and clouds.
-
-Together with working artists, we rebuilt the user interface from the ground up. It now comes in two layouts: **Artistic** and **Scientific**. Both drive the same sky. Artistic is for art directors who think in colors and moods. Scientific is for when you want to simulate a real atmosphere with real numbers.
-
-Under the hood, we rewrote the core of the renderer for speed and stability. The goal is an add-on that feels invisible: it stays out of your way and does not bog down your work.
-
-And because no update is complete without something shiny: we now have auroras and city lights that break up into streets and single lamps.
-
-A scene from 3.0 opens in this version, but its clouds look different (see the note). Requires **Blender 5.2 or newer** and the **Vulkan** backend on Windows and Linux.
+**The biggest update of Physical Atmosphere² so far.** We rebuilt it around one idea: a sky that looks real, is easy to direct, and stays out of your way.
 
 <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; margin: 1em 0;">
 <iframe src="https://www.youtube-nocookie.com/embed/QpUN7Xx8w7g" title="Physical Atmosphere² 4.0.0-beta" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0;" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe>
 </div>
 
-!!! note "Your clouds will look different"
-    The clouds are a new system with two layers and eight cloud types. A scene that you made with 3.0 opens with the new clouds, and you must set them again. The download of live weather, the fog and the rain are not in this version.
+**Made for artists.** Together with working artists, we rebuilt the panel from the ground up. The new Artistic layout speaks your language: colors, intensities, sizes and positions. No physics degree required. When you want real numbers for a real atmosphere, the Scientific layout is one click away. Both drive the same sky.
 
-!!! note "OpenGL is not supported"
-    On OpenGL the panel shows a warning. Go to `Preferences > System > Display Graphics > Backend`, select Vulkan and start Blender again. On macOS the add-on uses Metal.
+**Clouds you can direct.** Three sliders for each layer: how much, what kind, how varied. Go from fair-weather cumulus to a full overcast, or from thin cirrus to a milky veil. A new shading model gives the clouds depth and their real brightness. And when a slider is not enough, the Cloud Editor lets you shape each cloud type yourself.
+
+**Rebuilt for speed.** We rewrote the core of the renderer. Shorter waits, a smoother viewport, less graphics memory. The goal is an add-on that feels invisible while you work.
+
+**And something shiny.** Auroras that light the clouds and the ground below them. City lights that break up into streets and single lamps. Your own planet from your own maps. A full world that you can scale down to fit your scene.
 
 `new:`{: .label-new }
 
@@ -71,6 +65,16 @@ A scene from 3.0 opens in this version, but its clouds look different (see the n
 - **The first time that you set Clouds on, Blender stops for approximately 40 seconds.** This occurs one time after you install or update the add-on, or after you update the graphics driver. Subsequent switches take approximately 2 seconds.
 - **Clouds are slow in the viewport.** While you move the camera, the clouds are soft. The picture becomes sharp when the camera stops.
 - **Blend into Atmosphere is experimental.**
+
+**Before you update**
+
+Version 4.0.0-beta requires **Blender 5.2 or newer**. It requires the **Vulkan** backend on Windows and Linux. A scene from 3.0 opens in this version.
+
+!!! note "Your clouds will look different"
+    The clouds are a new system with two layers and eight cloud types. A scene that you made with 3.0 opens with the new clouds, and you must set them again. The download of live weather, the fog and the rain are not in this version.
+
+!!! note "OpenGL is not supported"
+    On OpenGL the panel shows a warning. Go to `Preferences > System > Display Graphics > Backend`, select Vulkan and start Blender again. On macOS the add-on uses Metal.
 
 
 ### 3.0.11-beta <small>- released 02.12.2026</small>
