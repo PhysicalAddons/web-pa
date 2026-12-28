@@ -1,3 +1,62 @@
+### 4.1.0 <small>- released 28.12.2026</small>
+
+This update is mostly about light, consistency and stability. We got a bit carried away with planetary lighting, eclipses and atmospheric optics, but the result is that many things now work together in a much more physically meaningful way. And blending your 3D scenes with atmosphere is now faster and working in Cycles too.
+
+`new:`{: .label-new }
+
+- **Bloom and Glare.** Physical Atmosphere² now has its own post-processing section. Add a soft bloom, lens streaks, starbursts or lens ghosts. The default settings are deliberately subtle, affecting only the Sun and particularly bright reflections. Both effects are disabled by default.
+- **Planets are now light sources.** Bring Saturn close to Earth and it will illuminate your sky, clouds and landscape. It can block the Sun, and you can even have the rings of Saturn cast their shadows across Earth. Not particularly practical for mundane renders, but quite fun for your experiments. Each planet has a new **Light and Eclipses** option. At their real astronomical distances, planets have no noticeable effect on scene lighting.
+- **Interplanetary shadows.** Earth, the Moon, planets and planetary rings can now cast shadows on each other. A nearby planet can even illuminate the dark side of the Moon.
+- **Physically modelled lunar eclipses.** The light reaching the Moon during an eclipse is filtered through Earth's atmosphere. This means that changing the atmospheric composition, aerosols or ozone will also change the appearance of the eclipse. The Moon itself becomes a dim, reddish light source for your scene.
+- **Sunlight varies with altitude.** Imagine a mountain so tall that its base is illuminated by an orange sunset while its summit is still in white daylight. This is now possible in Cycles with the new **Color by Height** option. It is particularly useful for large-scale landscapes and miniature planetary scenes, where the difference in atmospheric extinction across an object becomes noticeable. It also works with animated objects.
+- **A seamless ocean with Physical Open Waters.** The planetary ocean and Physical Open Waters now behave as one continuous body of water. The observer's altitude follows the ocean's sea level, while the distant ocean inherits its color, roughness and Sun reflections. Water color integration requires Physical Open Waters 1.71 or newer. (note: this will be useful when we release the new Open Waters addon version)
+
+`improvements:`{: .label-improvements }
+
+- **Astronomically accurate planet brightness.** We went back to published astronomical measurements and recalibrated the brightness of every planet, both as a distant point of light and as a visible disc. Saturn's rings were about five times brighter than they should have been. Neptune, on the other hand, was black. There was some room for improvement.
+- **A more convincing Moon.** Crescent moons were considerably brighter than they should have been, especially on the unlit side. The Moon now has a more accurate brightness and color, and the light it casts matches its appearance. Atmospheric glow around an enlarged Moon also correctly begins at its edge.
+- **Better sunsets.** The Sun lamp now uses the same atmospheric extinction as the sky itself. Previously, direct sunlight near the horizon could be up to six times brighter than it should have been. Sunsets should now look naturally darker, warmer and, most importantly, consistent with the lighting of your scene.
+- **Darker solar eclipses.** Both the sky and direct sunlight now correctly dim during an eclipse.
+- **A much better Blend into Atmosphere.** Clouds correctly pass in front of and behind objects, object edges are cleaner, and text, curves and collection instances are now supported. Objects no longer lag behind a rapidly moving camera in EEVEE, and the effect now works in the Cycles viewport.
+- **Blend into Atmosphere respects your color management.** We no longer do our own tone mapping behind your back. The effect now respects Blender's native **View Transform** and **Look** settings, without changing the apparent brightness of your lights. The old **Tonemap** option has been removed. Older scenes that relied on it may look slightly different.
+- **Much smaller blend files.** Generated sky textures are no longer saved inside the blend file by default. In one of our tests, a 109 MB file became just 0.1 MB. The sky is regenerated when you reopen the project. If you prefer to keep the textures, there is a **Keep Sky Images** option in the Quality section.
+- **More consistent atmospheric refraction.** Clouds, oceans, the Sun and stars now follow the same atmospheric refraction near the horizon. Even clouds can participate in a mirage.
+- Removed unwanted ring artefacts around coastlines and shallow waters.
+- Improved Light Pollution, removing visible atmospheric layers and sky seams, while reducing flickering.
+- City lights and terrain now use full-detail settings by default, revealing finer details in urban areas and smoother terrain.
+- Improved cloud rendering performance, particularly with an animated Sun and cloud light shafts.
+- Improved Object Shadows and Blend into Atmosphere performance in scenes with thousands of collection instances.
+- Panorama rendering now supports the full sky quality, sampling, ground, Moon, stars and Sun disc when **Rectangle Renderer** is disabled.
+
+`fixed:`{: .label-fixed }
+
+- Fixed black renders in scenes with custom compositor nodes after toggling Blend into Atmosphere.
+- Fixed disappearing skies in large, lengthy renders, particularly at high resolutions and sample counts.
+- Fixed Blender crashes when rendering with Cycles from the command line.
+- Fixed missing sky illumination when baking objects in Cycles after opening a blend file.
+- Fixed the infamous magenta first render in scenes generated through Python scripts.
+- Fixed black stripes appearing on the ground in EEVEE after starting Blender.
+- Fixed animated skies not updating during timeline playback in the Cycles viewport.
+- Fixed an endless render restart loop in Cycles when using Blend into Atmosphere.
+- Fixed interference with user-defined compositor effects in Blender 5.3.
+- Failed sky renders now produce a black sky with an explicit error message rather than quietly showing the sky from a different frame. Systems without a GPU also receive a proper error message.
+- Fixed ghosting artefacts in distant clouds when changing atmospheric refraction.
+
+`known limitations & workarounds:`{: .label-research }
+
+- **Color by Height in EEVEE.** This feature is currently exclusive to Cycles. EEVEE's Sun lamp can only have one color for the entire scene, so tall objects receive sunlight based on the altitude of their base.
+- **Custom compositor effects in Blender 5.3.** Effects that use their own Render Layers node will not receive the atmospheric blending of objects. Use the image input of the effect instead.
+- **Baking through Python.** Blender does not notify the add-on when an object bake is initiated through a script. To update the sky before baking, call `bpy.ops.render.pa2_update_sky()`.
+- **Command-line rendering on Windows and Linux.** Use the `--gpu-backend vulkan` argument when launching Blender.
+
+!!! note "A note on backward compatibility"
+    We've changed three default settings in this release: planetary disc brightness, night light detail and terrain sampling.
+
+    Existing projects retain their previous settings. If you want to take advantage of the new defaults, set planetary **Disc Brightness** and night light **Detail** to 1, and enable **Bicubic Sampling**.
+
+    The improvements to physical lighting, however, apply to all scenes. Some sunsets, moonlit landscapes and eclipses may look different from previous versions. They should now be closer to what nature intended.
+
+
 ### 4.0.0-beta <small>- released 15.12.2026</small>
 
 <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; margin: 1em 0;">
