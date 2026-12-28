@@ -1,7 +1,7 @@
 !!! tip ""
     Is this your first time here? The [Getting Started](getting-started.md) page shows how to install the add-on and how to add an atmosphere.
 
-This page follows the panel from the top to the bottom. It describes version **4.0.0-beta**. The [Glossary](glossary.md) page explains the technical terms with pictures.
+This page follows the panel from the top to the bottom. It describes version **4.1.0**. The [Glossary](glossary.md) page explains the technical terms with pictures.
 
 * [The panel](#the-panel)
 * [Sun](#sun)
@@ -19,6 +19,7 @@ This page follows the panel from the top to the bottom. It describes version **4
 * [Flight Path](#flight-path)
 * [Overlay](#overlay)
 * [Exposure & Color](#exposure)
+* [Post Processing](#post-processing)
 * [Quality](#quality)
 
 !!! note "The add-on does not change your scene"
@@ -55,7 +56,7 @@ The panel has four parts. Each part has sections:
 - **Sky** has Sun, Atmosphere, Clouds and Planets.
 - **Night Sky** has Moon, Stars, Airglow, Aurora and Light Pollution.
 - **Scene** has Observer, Ground, Objects, Flight Path and Overlay.
-- **Picture** has Exposure & Color. The Scientific layout adds Quality.
+- **Picture** has Exposure & Color and Post Processing. The Scientific layout adds Quality.
 
 Click the name of a section to open it or to close it.
 
@@ -117,6 +118,7 @@ The Scientific layout has the groups `Direction`, `Light`, `Disc`, `Scene Lamp` 
 - `Scene Lamp` holds a Sun light of your scene. The add-on keeps the direction and the angular size of this light the same as the sun.
 - `Create Synced Sun Lamp` *(empty slot)* makes such a light. When the slot is empty, Blender uses the sun of the world.
 - `Physical Energy` *(with a light in the slot)* sets the strength and the color of the light from the atmosphere. Thus the light becomes weak and red when the sun is low.
+- `Color by Height` *(Cycles, with `Physical Energy`)* changes the color of the sunlight with the height of your objects. A very tall object is orange at its foot and white at its top at a low sun. The effect shows on tall objects and in a small world, for example at the `World Scale` 1:10,000. The add-on puts a transparent sheet between your objects and the sun. The viewport shows the outline of the sheet. In EEVEE a light has one color for the full scene.
 - `Readout` shows the radiance, the luminance and the illuminance of the sun, and the solar constant.
 
 Read more on Wikipedia: [black-body radiation](https://en.wikipedia.org/wiki/Black-body_radiation), [solar constant](https://en.wikipedia.org/wiki/Solar_constant), [luminance](https://en.wikipedia.org/wiki/Luminance), [illuminance](https://en.wikipedia.org/wiki/Illuminance).
@@ -286,15 +288,25 @@ This section shows the planets from Mercury to Neptune. `Off | Simple | Advanced
 - `Elevation` and `Rotation` *(Advanced)* place the planet when the [Observer](#observer) is set to `Manual`.
 - `Radius (km)` and `Distance (km)` *(Advanced)* set the size and the distance of the planet.
 - `Own Orientation` *(Advanced)* gives the planet a pole direction that you set.
+- `Light and Eclipses` *(Advanced)* lets a planet near the Earth light the sky, the clouds and the ground, and cover the sun. It is on by default. See [Planets near the Earth](#planets-near-the-earth).
 
 When the Observer is set to `Earth`, the planets are at their real positions for the place, the date and the time.
+
+### Planets near the Earth
+
+At their real distances, the planets do not change the light of your scene. Decrease the `Distance (km)` of a planet, for example to the distance of the moon, and these effects start automatically:
+
+- The planet lights the sky, the clouds and the ground. This light is soft and makes no cloud shadows.
+- The planet can cover the sun. The rings of Saturn cast their shadow too.
+- The Earth casts its shadow on the planet and on the rings of Saturn.
+- The planets and the moon cast shadows on each other, and a near planet lights their dark sides.
 
 ### Planets in the Scientific layout
 
 In the Scientific layout the section has an `On | Off` switch, and all its controls show. The groups are `Appearance`, `Gas Giant Haze`, `Saturn`, `Saturn's Rings` and `Distance & Size`.
 
 - `Brightness` in the `Appearance` group is the same value as `Planets Intensity`. `Size` is the same value as `Planets Size`.
-- `Disc Brightness` scales the sunlight on a planet that shows a disc.
+- `Disc Brightness` scales the sunlight on the planets. The value 1 is the measured light. It is the default. A scene from a version before 4.1.0 keeps its value of 10.
 - `Gas Giant Haze` has `Scattering` and `Scale Height`. They set the blue rim of the gas giants.
 - `Textured Disc` in the `Saturn` group shows Saturn with its bands.
 - `Position` *(Observer `Earth`)* selects the source of the position of Saturn. `Accurate (Cassini era)` agrees with the Cassini flight paths.
@@ -314,7 +326,7 @@ The moon shows its correct phase and its real face. `Off | Simple | Advanced` at
 - `Moon Elevation` and `Moon Rotation` place the moon when the [Observer](#observer) is set to `Manual`. You can also drag the handle of the moon in the viewport.
 - `Moon Size` shows the moon larger or smaller than its true size. The light of the moon does not change.
 - `Sunlight on Moon` scales the brightness of the sunlit side.
-- `Moon Color` multiplies the color of the moon. White keeps the moon as it is.
+- `Moon Color` multiplies the color of the moon and of its light on the scene. White keeps the moon as it is.
 - `Earthshine` *(Advanced)* scales the faint light on the dark side.
 - `Moonlight on Scene` *(Advanced)* scales the light of the moon on the sky, the ground and the clouds. The disc of the moon does not change.
 - `Moon Cloud Shadows` *(Advanced)* lets the clouds shade each other from the moon, as they do from the sun. It costs render time only on moonlit clouds.
@@ -322,6 +334,8 @@ The moon shows its correct phase and its real face. `Off | Simple | Advanced` at
 - `Own Orientation` *(Advanced)* gives the moon a pole direction and a `Spin` that you set.
 
 When the Observer is set to `Earth`, the moon is at its real position.
+
+In a lunar eclipse, the light on the moon goes through the air of the planet. Thus the settings of the [Atmosphere](#atmosphere) change the color of the eclipse. The light of the moon on your scene becomes dark and red too.
 
 In the Scientific layout the section has an `On | Off` switch, and all its controls show. The controls have shorter names and are in three groups:
 
@@ -518,6 +532,9 @@ The ground is the surface of the planet. The add-on renders it. `Off | Simple | 
 !!! note "Physical brightness"
     The brightness of the ground is physical. Thus the ground is darker than a plain texture. To make it brighter, increase the exposure or the `Strength` of the image.
 
+!!! note "With an ocean of Physical Open Waters"
+    The ocean replaces the ground and its maps, and the water of the planet continues the ocean to the horizon. The `Altitude` in the [Observer](#observer) follows the height of the ocean, and you cannot edit it. Disable the ocean in renders to get the ground back.
+
 - `Ground Rotation` turns the maps of the ground below the observer. The sky and the clouds do not turn.
 - `Base Color` is one color for the full ground.
 - `Roughness` sets how sharp the ground reflects the sun and the sky. The value 0 is a mirror. A high value gives a wide, soft shine.
@@ -531,7 +548,7 @@ The ground is the surface of the planet. The add-on renders it. `Off | Simple | 
 - `Night Lights` are the lights of cities. They come on at dusk. The group has a slot for the map, a `Color` and a `Strength`. With a height map, the night lights do not show where the map has water.
 - `Day / Night Fade` is the height of the sun at which the night lights start to show.
 - `Day / Night Width` is how much lower the sun must go until the night lights are fully on.
-- `Detail` breaks the light of the night map into streets and single lamps. The total light stays the same.
+- `Detail` breaks the light of the night map into streets and single lamps. The total light stays the same. The value 1 is the default. The value 0 shows the map only.
 - `Displacement` is the height of the terrain. The choices are `None`, `Image` and `Tiles`. With a height map, mountains catch the light.
 
 Earth maps come with the add-on. When you select `Image` or set `Night Lights` on, the slot gets one of these maps:
@@ -561,7 +578,7 @@ The Scientific layout adds these controls:
 - `Specular` in the `Surface` group adds the shine of wet ground, ice or salt.
 - `Terrain Range (m)` is the height of the terrain at the brightest value of the height map.
 - `Zero Level (m)` is where sea level is in the height map. The NASA and NOAA maps fill in these two values.
-- `Height Normals` makes the terrain show in the light. `Bicubic Sampling` makes a coarse map smooth.
+- `Height Normals` makes the terrain show in the light. `Bicubic Sampling` makes a coarse map smooth. It is on by default.
 - `Color Space` of a height map must stay on `Non-Color`.
 
 ### Surface Grid *(Scientific)*
@@ -604,7 +621,11 @@ Read more on Wikipedia: [albedo](https://en.wikipedia.org/wiki/Albedo), [heightm
 - `Which Objects` selects the objects. `All` blends all objects. `Selected` blends only the objects that you add.
 - `Add Selected` and `Remove Selected` *(`Selected`)* add the selected objects to the blend or remove them from it.
 
-While this mode is on, the add-on does the tonemapping. The `Tonemap` list in [Exposure & Color](#exposure) replaces the Color Management of Blender.
+The mode works in EEVEE, in the Cycles viewport and in renders. The blend includes meshes, text, curves, metaballs and collection instances. It does not include instances of geometry nodes and of particles.
+
+In Blender 5.3, the add-on has its own effect in the compositor, before your effects. If your effect starts with its own Render Layers node, it does not show the atmosphere on the objects. Use the image input of the effect instead.
+
+The mode does not change the colors of your scene. The Color Management of Blender makes the picture, as it does with the mode off.
 
 In the Scientific layout the switch is the `Blend Objects into Atmosphere` checkbox. The choices of `Objects` are `Auto` and `Manual`.
 
@@ -657,11 +678,11 @@ This section sets how bright the picture is and how the add-on develops it.
 ### Exposure
 
 - `Manual | Auto` selects the exposure mode. In `Auto` the add-on measures the scene as a camera does, and `Exposure` shows the measured value.
-- `Exposure` makes the picture brighter or darker, in stops. In daylight it shows the same number as the `Exposure` of the Color Management of Blender. A change of one changes the other.
+- `Exposure` makes the picture brighter or darker, in stops. It changes the brightness of the sky, as the `Strength` of an HDRI does. The `Exposure` of the Color Management of Blender and your own lights stay as they are.
 - `Compensation` *(`Auto`)* makes the measured exposure brighter or darker.
 - `Day / Night Contrast` sets how far apart the add-on shows day and night. With the value 1, a daylight exposure gives a black night. A lower value makes the twilight and the night brighter. A new atmosphere has the value 0.1. The `Auto` mode does not use this value.
 
-`Day / Night Contrast` works as an auto exposure does. The picture becomes brighter when the light of the sun and the moon decreases. The sky itself does not change. Thus the lights of your scene become brighter against the sky at night, as they do for a camera.
+`Day / Night Contrast` works as an auto exposure does. The sky becomes brighter when the light of the sun and the moon decreases. The brightness of your own lights does not change.
 
 The `Physical Camera` mode is in the Scientific layout. When a scene uses it, the Artistic layout shows the `Open in Scientific` button.
 
@@ -673,7 +694,7 @@ The `Physical Camera` mode is in the Scientific layout. When a scene uses it, th
 
 ### Color Management
 
-`View Transform` and `Look` are the settings of Blender itself. The panel shows them for convenience. While [Blend into Atmosphere](#blend-objects-into-atmosphere) is on, a `Tonemap` list replaces them.
+`View Transform` and `Look` are the settings of Blender itself. The panel shows them for convenience. They also work with [Blend into Atmosphere](#blend-objects-into-atmosphere).
 
 ### Exposure & Color in the Scientific layout
 
@@ -683,13 +704,35 @@ The `Physical Camera` mode is in the Scientific layout. When a scene uses it, th
 - `Meter` *(`Auto`)* selects what the add-on measures. `Sky` measures the atmosphere that the camera sees. `Viewport` measures what the Rendered viewport shows, with your objects and lights. `Incident` measures the light that falls on the scene.
 - `Adaptation` *(`Auto`)* sets how much of a dark scene `Auto` makes brighter. With the value 1, midnight renders as bright as noon.
 - `Adaptation Speed (s)` and `Full Above (EV100)` *(`Auto`)* set how fast and from which brightness `Auto` adapts.
-- `Range` places the brightness range that the add-on stores. It does not change how bright the picture is.
-- `Auto` next to `Range` places the range from the brightest object in the render. Keep it on. With the range at the day end, a night sky is too faint to store.
-- `Sun-Safe Placement` keeps room for the reflections of the sun on your objects while the sun is up.
+- `Keep Scene Exposure` is on by default in a new scene. The add-on then changes the brightness of the sky, and it does not change the Color Management or your own lights. With the switch off, the add-on changes the `Exposure` of the Color Management and the brightness of your lights. A scene from a version before 4.0.1 keeps the switch off.
+- `Range` *(`Keep Scene Exposure` off)* places the brightness range that the add-on stores. It does not change how bright the picture is.
+- `Auto` next to `Range` *(`Keep Scene Exposure` off)* places the range from the brightest object in the render. Keep it on. With the range at the day end, a night sky is too faint to store.
+- `Sun-Safe Placement` *(`Keep Scene Exposure` off)* keeps room for the reflections of the sun on your objects while the sun is up.
 - The readout shows the exposure as an `EV100` value with a short description. It also shows the offset of the brightness range in stops.
 - `White Balance` is one list. It has `Auto` and the color temperatures.
 
 Read more on Wikipedia: [exposure value](https://en.wikipedia.org/wiki/Exposure_value), [color temperature](https://en.wikipedia.org/wiki/Color_temperature), [f-number](https://en.wikipedia.org/wiki/F-number), [shutter speed](https://en.wikipedia.org/wiki/Shutter_speed), [film speed (ISO)](https://en.wikipedia.org/wiki/Film_speed).
+
+
+
+## Post Processing
+
+This section adds bloom and glare to the picture. The two layouts have the same controls. `Bloom` and `Glare` each have an `On | Off` switch, and the two are off by default.
+
+![The Post Processing section with Bloom and Glare on](img/documentation/post-processing.png){ width="300" loading=lazy }
+
+- `Bloom` is a soft glow around bright areas. `Size` sets how wide it is.
+- `Glare` has the shapes `Streaks`, `Star` and `Ghosts`.
+- `Strength` is the brightness of the bloom or of the glare.
+- `Threshold` is the brightness where the effect starts. The value 1 is white. With the default of 10, only the sun and very bright reflections make bloom and glare. The threshold follows the exposure.
+- `Limit` is the maximum brightness that makes the effect. A high value gives the sun a stronger effect.
+- `Tint` and `Saturation` set the color.
+- `Streaks` and `Angle` *(`Streaks`)* set the number and the rotation of the streaks.
+- `Diagonal` *(`Star`)* turns the star by 45 degrees.
+- `Length` and `Fade` *(`Streaks`, `Star`)* set how far the light goes. `Ghosts` *(`Ghosts`)* sets the number of ghosts.
+- `Color Shift` *(`Streaks`, `Ghosts`)* separates the colors, as a lens does.
+
+The add-on uses the compositor of Blender. Your own nodes stay as they are.
 
 
 
@@ -709,8 +752,9 @@ The add-on renders the sky that the camera sees at the size that it has on the s
 - `Rectangle Renderer` renders the sky that the camera sees at the full resolution of the screen. It is on by default.
 - `Resolution` *(`Rectangle Renderer` on)* is the resolution of the soft haze of the air, from `1x` to `0.25x`. The stars, the sun, the moon and the ground always render at full resolution.
 - `Sky Texture` *(`Rectangle Renderer` off)* is the resolution of the panorama image of the sky, from `512 × 256` to `8192 × 4096`.
+- `Sun Disc` *(`Rectangle Renderer` off)* shows the sun disc to the camera. The light on your objects does not change. It is on by default.
 
-With `Rectangle Renderer` off, the sky is one panorama image. The panorama shows the air and the clouds. It does not show the sun disc, the moon, the stars, the planets and the ground.
+With `Rectangle Renderer` off, the sky is one panorama image. The panorama has full quality, and it shows the air, the clouds, the moon, the stars, the planets and the ground. The `Jitter` switches and the samples apply to the panorama too. For a round sun disc, set `Sky Texture` to `4096 × 2048` or more.
 
 ### Samples
 
@@ -756,8 +800,8 @@ The settings of this group apply only when the [Clouds](#clouds) are on.
 The meshes of your scene can cast sun shadows on the ground of the add-on, on the sun shafts and on the clouds. The `On | Off` switch of the group sets these shadows on or off.
 
 - `Objects` selects the meshes that cast the shadows.
-- `Collection` is the default. Only the meshes of the collection that you select cast shadows. With no collection selected, there are no object shadows.
-- `All Objects` uses all visible meshes. It is slow in a scene with thousands of meshes.
+- `All Objects` is the default. It uses all visible meshes. It is slow in a scene with thousands of meshes.
+- `Collection` uses only the meshes of the collection that you select. With no collection selected, there are no object shadows.
 - `Exclude` uses all visible meshes, but not the meshes of the collection that you select.
 - `Shadows on Clouds` lets the same meshes cast shadows on the clouds.
 
@@ -775,7 +819,18 @@ This group sets the lighting sky. The `On | Off` switch of the group sets its up
 
 - `Resolution` is the resolution of the lighting sky.
 - `Reflect Clouds` puts the clouds in the lighting sky. Off is faster, and the reflections then have no clouds.
+- `Fast Sky & Clouds` makes the lighting sky faster. The lighting sky then uses half of the steps, and it does not show the glow of your lamps or the shadows of your objects in the air. It is on by default. The sky that the camera sees does not change.
 - `Update` selects when the lighting sky follows a change of the sky. `After Change` updates approximately one time each second during a change, and one time at the end. It is the default. `Immediate` updates at each change, and the viewport is slower during the change.
+
+### File
+
+- `Keep Sky Images` stores the sky images in the .blend file. The file is larger. It is off by default, and the add-on calculates the sky again when the file opens. Set it on for a computer that renders the file and has no graphics processor.
+
+### Renders from scripts and from the command line
+
+- On Windows and Linux, add `--gpu-backend vulkan` to the command of a render.
+- Before a script bakes objects, call `bpy.ops.render.pa2_update_sky()`. The bake button of Blender does not need this.
+- If the add-on cannot make the sky of a frame, the sky of that frame is black. The console shows the number of the frame.
 
 ### Profiler
 

@@ -1,3 +1,58 @@
+### 4.1.0 <small>- released 28.12.2026</small>
+
+This update is about light. The Moon and the planets have their measured brightness, and they light and shade each other. The sunlight on your objects agrees with the sky, also at a low sun. The add-on also has its own bloom and glare, and many faults of renders are corrected.
+
+`new:`{: .label-new }
+
+- **Bloom and Glare.** The new section **Post Processing** adds a soft glow, lens streaks, stars or ghosts to bright areas. With the default values, only the sun and very bright reflections make bloom and glare. The two are off by default.
+- **Planets that light your scene.** Move a planet near the Earth, and it lights the sky, the clouds and the ground. It can also cover the sun. The rings of Saturn cast their shadow on the Earth. Each planet has the switch **Light and Eclipses**. At their real distances, the planets do not change the light of your scene.
+- **Shadows between the Earth, the Moon and the planets.** The Earth casts its shadow on the planets and on the rings of Saturn. The Moon and the planets cast shadows on each other. A near planet also lights the dark side of the Moon.
+- **Lunar eclipses with the color of your air.** In a lunar eclipse, the light on the Moon goes through the atmosphere of the planet. When you change the air, the aerosols or the ozone, the color of the eclipse changes too. The moonlight on your scene becomes dark and red.
+- **Sunlight that changes with height.** In Cycles, the sunlight on a very tall object is orange at its foot and white at its top. This shows on tall objects, and in a small world such as 1:10,000. Objects that move up or down get the correct light in each frame. The switch is **Color by Height**.
+- **One sea with Physical Open Waters.** The planet and the ocean now draw one sea. The Altitude of the observer follows the sea level of the ocean. The far sea has the roughness, the color and the sun reflection of the ocean. The color of the water needs Physical Open Waters 1.71 or newer.
+
+`improvements:`{: .label-improvements }
+
+- **The planets have their real brightness.** Each planet agrees with the published measurements, as a dot and as a disc. The rings of Saturn were five times too bright. Neptune was black.
+- **A better Moon.** The dark side of a crescent Moon was much too bright, and a thin crescent was too bright. The Moon has its measured color, and its light has the same color. The glow around a larger Moon starts at its edge.
+- **Correct sunlight at a low sun.** The sun lamp now has the same air as the sky. Before, the light on your objects was up to six times too bright at the horizon. Sunsets on objects are now darker and more red.
+- **Solar eclipses are darker.** The sky and the sun lamp now lose their light in an eclipse, as the ground does.
+- **Blend into Atmosphere is much better.** Clouds go in front of objects and behind objects correctly. The edges of the objects are clean. Text, curves and collection instances work. In EEVEE the objects do not lag behind a fast camera, and the mode now works in the Cycles viewport.
+- **Blend into Atmosphere keeps your colors.** The Color Management of Blender now makes the colors of the picture, with all view transforms and looks. Before, the mode used a different tone curve and changed the brightness of your lamps. The `Tonemap` list is gone. Use `View Transform` and `Look`. An older scene that used a curve from the list has different colors.
+- **Small files.** A save does not store the sky images. In one test, a file of 109 MB became 0.1 MB. The sky comes back when you open the file. **Keep Sky Images** in the Quality section stores the images.
+- **Refraction near the horizon.** The clouds, the sea, the sun and the stars now agree. The clouds follow a mirage.
+- **Coastlines and shallow water have no rings.**
+- **City glow without layers.** Light Pollution has no stacked layers from a high altitude, no seam in the sky, and less flicker.
+- **City lights and terrain have full detail by default.** The night lights show streets and lamps, and the height map is smooth.
+- **Faster clouds.** A sun that moves and the shafts of light between the clouds need less time.
+- **Faster scenes with many copies.** Object Shadows and Blend into Atmosphere are faster in a scene with thousands of collection instances.
+- **A panorama sky of full quality.** With **Rectangle Renderer** off, the sky has the full quality, the samples, the ground, the moon, the stars and the sun disc.
+
+`fixed:`{: .label-fixed }
+
+- A scene with compositor nodes of your own does not render black after you set Blend into Atmosphere on and off.
+- Large and slow renders, such as 8K with many samples, have their sky. Before, they could be black.
+- A Cycles render from the command line does not stop Blender.
+- Object baking in Cycles has the light of the sky after you open a file.
+- The first render of a scene that a script made is not magenta.
+- The ground in EEVEE does not show black stripes after the start of Blender.
+- The Cycles viewport shows the moving sky when you play the timeline.
+- Cycles does not start again without end while Blend into Atmosphere is on.
+- In Blender 5.3 the add-on does not change the compositor effects that you added.
+- A frame that fails has a black sky and a message. Before, it showed the sky of a different frame. A computer with no graphics processor also gets a clear message.
+- A change of the refraction does not leave a ghost in the far clouds.
+
+`research:`{: .label-research }
+
+- **Color by Height works in Cycles only.** In EEVEE a sun lamp has one color for the full scene. A very tall object gets the light of its foot.
+- **Blender 5.3 and your own compositor effect.** An effect that starts with its own Render Layers node does not show the atmosphere on objects. Use the image input of the effect instead.
+- **Scripts that bake objects.** Blender does not tell the add-on about a bake from a script. Call `bpy.ops.render.pa2_update_sky()` before the bake.
+- **Renders from the command line on Windows and Linux.** Add `--gpu-backend vulkan` to the command.
+
+!!! note "Your scenes keep their look"
+    Three defaults are different in this version: the brightness of the planets, the detail of the night lights and the smooth height map. A scene from an older version keeps its old values. To use the new values, set the **Disc Brightness** of the planets and the **Detail** of the night lights to 1. Then set **Bicubic Sampling** on. The corrections of the light apply to all scenes. Thus a sunset, a night with a Moon or an eclipse can look different.
+
+
 ### 4.0.0-beta <small>- released 15.12.2026</small>
 
 <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; margin: 1em 0;">
